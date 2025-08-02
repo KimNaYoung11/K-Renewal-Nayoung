@@ -1,0 +1,181 @@
+/* reset */
+* {margin: 0;padding: 0; box-sizing: border-box;}
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, tbody, tfoot, thead, tr, th, td{margin:0;padding:0;}
+body { color: #050505;}
+a {color: inherit; text-decoration: inherit;}
+img {vertical-align: middle;}
+a img {border: none;}
+li {list-style: none;}
+address, em, i {font-style: normal;}
+a:focus {outline: none}
+button:focus {outline: none}
+
+
+body {font-family: 'Pretendard', sans-serif; padding: 110px 40px 40px; background: #fff; color: #000;}
+.inner {width: 85%; margin: 0 auto; padding-top: 100px;}
+h1.title {text-align: center; font-size: 40px; font-weight: bold; margin-bottom: 50px; letter-spacing: -1px;}
+
+/* 뉴스와 공지 네비 */
+nav {width: 100%; display: flex; justify-content: center; border-bottom: 1px solid #ccc; margin: 0 auto 60px; box-sizing: border-box;}
+nav a {width: 50%; padding: 10px 30px; text-decoration: none; color: #666; font-weight: 500; text-align: center; display: flex; justify-content: center; font-size: 30px; letter-spacing: -1px; border-bottom: 1px solid #ddd;}
+nav a:hover {border-bottom: 1px solid #000; font-weight: 700; opacity: 100%; color: #000;}
+nav a.active {color: #000; font-weight: 700; opacity: 100%; border-bottom: 1px solid #000;}
+.newsPage, .noticePage {display: none;}
+.newsPage.active, .noticePage.active {display: block;}
+
+/* 메인 뉴스 */
+.recent-news {width: 88%; display: flex; justify-content: space-between; align-items: center; margin: 0 auto 100px;}
+.recent-news .news {max-width: 50%;}
+.recent-news h2 {font-size: 65px; margin-bottom: 40px; letter-spacing: -2px; font-weight: bold;}
+.recent-news .title {font-weight: 600; margin-bottom: 70px; font-size: 30px; letter-spacing: -2px; border-bottom: 3px solid #000;}
+.recent-news .text {font-size: 18px; letter-spacing: -1px; line-height: 1.4;}
+.recent-news img {max-width: 100%; border-radius: 4px;}
+
+/* All news */
+.allNews {width: 100%;}
+.allNews .inner {width: 100%;}
+.allNews .inner .subTit {padding: 15px 0; border-bottom: 1px solid #000; margin-bottom: 20px;}
+.allNews .inner .subTit h3 {font-size: 30px; font-weight: 600; letter-spacing: -1px; margin-bottom: 20px;}
+
+
+.filter {display: flex; justify-content: space-between; margin-bottom: 60px;}
+.filter .filter1 .title {font-size: 17px; font-weight: 600;}
+.filter .filter2 {display: flex; gap: 20px; margin-bottom: 20px;}
+.filter .filter2 select {padding: 8px 8px 8px 0; width:95px; border-radius: 3px; border: 1px solid #ddd; display: flex; justify-content: left;}
+.filter .filter2 select option {font-size: 16px; font-weight: 300;}
+
+
+.news-grid {display: grid; grid-template-columns: repeat(4, 1fr); gap: 120px;}
+.news-card {font-size: 14px;}
+.news-card img {width: 100%; height: auto; border-radius: 4px; margin-bottom: 10px;}
+.news-card .date {opacity: 80%; font-size: 15px; margin-bottom: 10px; font-weight: 500; letter-spacing: -0.7px;}
+.news-card p {font-size: 18px; letter-spacing: -1px; font-weight: 600;}
+
+/* 더보기 버튼 */
+.more-btn {text-align: center; margin: 120px 0; display: flex; justify-content: flex-end;}
+.more-btn button {padding: 10px 50px 10px 45px; background: white; border: 1px solid #000; border-radius: 30px; cursor: pointer; font-weight: bold; font-size: 16px;}
+
+
+
+/* 메인 공지 */
+.recent-notice {width: 88%; display: flex; justify-content: space-between; align-items: center; margin: 0 auto 100px;}
+.recent-notice .notice {max-width: 50%;}
+.recent-notice h2 {font-size: 65px; margin-bottom: 40px; letter-spacing: -2px; font-weight: bold;}
+.recent-notice .title {font-weight: 600; margin-bottom: 70px; font-size: 30px; letter-spacing: -2px; border-bottom: 3px solid #000;}
+.tabContents .newsPage .recent-news .title2 {display: none;}
+.recent-notice .text {font-size: 18px; letter-spacing: -1px; line-height: 1.4;}
+.recent-notice img {max-width: 45%; border-radius: 4px;}
+
+/* All notice */
+.allNotice {width: 100%;}
+.allNotice .inner {width: 100%;}
+.allNotice .inner .subTit {padding: 15px 0; border-bottom: 1px solid #000; margin-bottom: 20px;}
+.allNotice .inner .subTit h3 {font-size: 30px; font-weight: 600; letter-spacing: -1px; margin-bottom: 20px;}
+
+.searchBox {display: flex; gap: 10px;}
+.searchBox select {width: 130px; height: auto; border-radius: 20px; color: #050505; padding: 8px 30px 8px 8px;}
+.searchBox input {padding: 6px 10px; border-radius: 20px; padding: 8px 20px; background: #e4e4e4; border: none;}
+.searchBox input::placeholder {color: #949497}
+.searchBox select, .searchBox input[type="text"] {font-size: 14px;}
+.searchBox button {background-color: #000; color: #fff; border-radius: 20px; padding: 8px 20px; border: none; cursor: pointer;}
+
+
+.noticeList {list-style: none; padding: 0;}
+.noticeList li {display: flex; padding: 20px 0 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; height: 62.8px; text-align: center;}
+.noticeList li a {text-decoration: none; color: #000; font-size: 20px; font-weight: 600; flex-grow: 1; display: flex;}
+.noticeList li .icon {margin:0 60px 0 40px;}
+.noticeList li .date {flex-shrink: 0; font-size: 20px; font-weight: 500; margin-right: 20px;}
+
+
+
+
+ /* 반응형 대응 */
+@media (max-width: 1024px) {
+nav a {font-size: clamp(24px, 2vw, 28px);}
+.tabContents .newsPage .recent-news, .tabContents .noticePage .recent-notice {width: 100%;}
+.tabContents .newsPage .recent-news h2, .tabContents .noticePage .recent-notice h2 {font-size: clamp(45px, 2vw, 50px);}
+.tabContents .newsPage .recent-news .title, .tabContents .noticePage .recent-notice .title {display: none;}
+.tabContents .newsPage .recent-news .title2, .tabContents .noticePage .recent-notice .title2 {font-size: clamp(25px, 2vw, 28px); padding-bottom: 5px; display: block; font-weight: 600; margin-bottom: 30px; letter-spacing: -2px; border-bottom: 3px solid #000; width: 75%;}
+.tabContents .newsPage .recent-news .text, .tabContents .noticePage .recent-notice .text {font-size: clamp(15px, 2vw, 16px);}
+.news-grid {grid-template-columns: repeat(2, 1fr);}
+.recent-news img {max-width: 46%; margin-top: 0px;}
+.allNews .inner .subTit h3 {font-size: clamp(24px, 2vw, 28px);}
+.filter .filter2 {margin-bottom: 10px;}
+.filter .filter1 .title {font-size: 16px; margin-top: 5px;}
+.filter .filter2 select option {font-size: 14px;}
+.searchBox {gap: 15px;}
+.noticeList li {text-align: left;}
+.noticeList li a {font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;}}
+
+@media (max-width: 768px) {
+/* 메인 뉴스 */
+.recent-news, .recent-notice {width: 88%; display: block; align-items: center; margin: 0 auto 100px;}
+.recent-news .news, .recent-notice .notice {max-width: 100%;}
+.recent-news h2, .recent-notice h2 {font-size: clamp(55px, 2vw, 65px);}
+.tabContents .newsPage .recent-news .title2, .tabContents .noticePage .recent-notice .title2 {font-size: clamp(19px, 2vw, 30px); padding-bottom: 5px; width: 80%; line-height: 1.3;}
+.tabContents .newsPage .recent-news .text, .tabContents .noticePage .recent-notice .text {font-size: clamp(13px, 2vw, 15px);}
+.recent-news img, .recent-notice img  {max-width: 70%; border-radius: 4px; margin-top: 30px;}
+.allNews .inner .subTit h3, .allNotice .inner .subTit h3  {font-size: clamp(24px, 2vw, 28px);}
+.filter .filter2 {margin-bottom: 10px;}
+.filter .filter2 select option {font-size: 14px;}
+
+/* 더보기 버튼 */
+.more-btn {text-align: center; margin: 100px 0 50px;}
+.more-btn button {padding: 8px 40px 8px 35px; font-size: clamp(14px, 2vw, 16px);}
+.news-card p {font-size: 16px; font-weight: 600;}
+
+.filter .filter1 .title {font-size: 16px; margin-top: 0px;}
+.searchBox select {width: 100px; height: auto; border-radius: 30px; color: #050505; padding: 0px 20px 0px 10px;}
+.searchBox input {border-radius: 30px; padding: 0px 15px; background: #e4e4e4; border: none;}
+.searchBox input::placeholder {color: #949497}
+.searchBox select, .searchBox input[type="text"] {font-size: 14px;}
+.searchBox button {background-color: #000; color: #fff; border-radius: 30px; padding: 0px 18px; border: none; cursor: pointer; white-space: nowrap;}
+
+.noticeList li {display: flex; padding: 20px 0 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; height: 62.8px; text-align: left;}
+.noticeList li a {font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;}
+.noticeList li .icon {margin:0 30px 0 20px;}
+.noticeList li .date {font-size: 15px; margin-right: 10px;}
+}
+
+@media (max-width: 480px) {
+ /* 메인 뉴스 */
+body {padding-bottom: 0px;}
+header h1 {font-size: 35px; margin-bottom: 40px;}
+.recent-news, .recent-notice {width: 100%; display: block; align-items: center; margin: 0 auto 50px;}
+.recent-news .news, .recent-notice .notice {max-width: 100%;}
+.recent-news h2, .recent-notice h2 {font-size: clamp(40px, 2vw, 45px); margin-bottom: 20px;}
+.tabContents .newsPage .recent-news .title2, .tabContents .noticePage .recent-notice .title2 {font-size: clamp(23px, 2vw, 27px); padding-bottom: 5px; width: 80%; line-height: 1.3; border: none;margin-bottom: 10px;}
+.tabContents .newsPage .recent-news .text, .tabContents .noticePage .recent-notice .text {font-size: clamp(13px, 2vw, 15px);}
+.recent-news img, .recent-notice img  {max-width: 100%; border-radius: 4px; margin-top: 20px;}
+.allNews .inner .subTit h3, .allNotice .inner .subTit h3 {font-size: clamp(24px, 2vw, 28px);}
+.filter .filter2 {margin-bottom: 10px;}
+.filter .filter2 select option {font-size: 14px;}
+
+/* 더보기 버튼 */
+.more-btn {text-align: center; margin: 90px 0 50px;}
+.more-btn button {padding: 8px 35px 8px 30px; font-size: clamp(14px, 2vw, 16px);}
+
+.allNotice .filter {display: block;}
+.allNotice .filter .filter1 {display: flex; width: 100%;}
+.allNotice .filter .filter1 .title {font-size: 16px; margin-top: 0px;}
+
+.filter {display: block;}
+.filter .filter1 .title {font-size: 16px; margin: 0 0 10px 0;}
+.searchBox {gap: 8px;}
+.searchBox select {width: 100px; height: auto; border-radius: 30px; color: #050505; padding: 0px 7px; margin-top: 15px;}
+.searchBox input {border-radius: 30px; padding: 0 0 0 15px; background: #e4e4e4; border: none; margin-top: 15px;}
+.searchBox input::placeholder {color: #949497}
+.searchBox select, .searchBox input[type="text"] {font-size: 13px;}
+.searchBox button {background-color: #000; color: #fff; border-radius: 30px; padding: 0px 10px; margin-top: 15px; white-space: nowrap;}
+
+.news-grid {display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px;}
+.news-card {font-size: 13px;}
+.news-card img {margin-bottom: 10px;}
+.news-card .date {opacity: 80%; font-size: 13px; font-weight: 500;}
+.news-card p {font-size: 15px; font-weight: 400;}
+
+.noticeList li {display: flex; padding: 20px 0 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; height: 62.8px; text-align: left;}
+.noticeList li a {font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;}
+.noticeList li .icon {margin:0 10px 0 5px;}
+.noticeList li .date {font-size: 12px; margin-right: 10px; opacity: 70%;}
+}

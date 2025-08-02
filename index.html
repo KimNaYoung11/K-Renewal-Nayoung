@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta charset="UTF-8">
+<title>SeMA Redesign Project</title>
+<!-- CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+
+<!-- jQuery & Plugins -->
+<script src="js/jquery-3.3.1.min.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/jquery.marquee/1.5.0/jquery.marquee.min.js"></script> -->
+<!-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script> -->
+<script src="js/scrolla.jquery.min.js"></script>
+<script src="js/splitting.min.js"></script>
+<script src="js/layout.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jQuery.Marquee/1.6.0/jquery.marquee.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/Draggable.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script> 
+<script src="https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js"></script>
+<script type="module" src="js/script.js"></script>
+<script>
+  window.addEventListener("load", () => {
+    // 모든 이미지(백그라운드 포함) 로딩 완료 시
+    imagesLoaded(document.body, { background: true }, function () {
+      setTimeout(() => {
+        ScrollTrigger.refresh(true); // 안전하게 레이아웃 기준 재계산
+      }, 100); // 약간의 여유 시간도 줌
+    });
+  });
+  console.log("minhye")
+</script>
+
+
+
+</head>
+<body class="main-page">
+    <div id="header"></div>
+    <div id="intro"></div>
+    <!-- 메인 전시 슬라이드 -->
+    <section class="main">
+        <div class="inner">
+            <div class="textBox">
+                <h3>Current Seoul</h3>
+                <div class="slider2">
+                    <div class="slides2">
+                        <div class="title">
+                            <h2>Blue in City</h2>
+                            <p>JUNE 5 - July 20, 2025</p>
+                        </div>
+                        <div class="title">
+                            <h2>Lost in Pause</h2>
+                            <p>November 3 - December 27, 2025</p>
+                        </div>
+                        <div class="title">
+                            <h2>Concrete Garden</h2>
+                            <p>August 18 - September 19, 2025</p>
+                        </div>
+                        <div class="title">
+                            <h2>Lost in Paris</h2>
+                            <p>January 2 - February 12, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="textBox">
+                <h3>Current Seoul</h3>
+                <h2>Next Painting: As We Are</h2>
+                <p>JUNE 5 - July 20, 2025</p>
+            </div> -->
+            <div class="slider">
+                <div class="slides">
+                    <div class="poster"><img src="img/program1.JPG" alt=""></div>
+                    <div class="poster"><img src="img/program11.jpg" alt=""></div>
+                    <div class="poster"><img src="img/program9.JPG" alt=""></div>
+                    <div class="poster"><img src="img/program55.jpg" alt=""></div>
+                </div>
+            </div>
+            <div class="textBox mobile">
+                <h3>Current Seoul</h3>
+                <div class="slider2">
+                    <div class="slides2">
+                        <div class="title">
+                            <h2>Blue in City</h2>
+                            <p>JUNE 5 - July 20, 2025</p>
+                        </div>
+                        <div class="title">
+                            <h2>Greenish Hue</h2>
+                            <p>November 3 - December 27, 2025</p>
+                        </div>
+                        <div class="title">
+                            <h2>Home Behind Bars</h2>
+                            <p>August 18 - September 19, 2025</p>
+                        </div>
+                        <div class="title">
+                            <h2>Lost in Paris</h2>
+                            <p>January 2 - February 12, 2026</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="direction">
+                <a class="arrow left"><img src="img/slideprev.png" alt=""></a> <!-- 왼쪽 화살표 -->
+                <a class="arrow right"><img src="img/slidenext.png" alt=""></a> <!-- 오른쪽 화살표 -->
+            </div>
+            <div class="slide-number">
+                <div class="current">01</div>
+                <div class="line"></div>
+                <div class="total">04</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 소장품 -->
+    <section class="collection">
+        <div class="top">
+            <div class="textBox animate" data-animate="motion">
+                <h1 class="title en animate" data-animate="motion"  data-splitting>Collections</h1>
+                <p class="content" data-splitting="lines">
+                    소장품을 중심으로 한국현대미술사의 중요한 맥락을 밝히는 연구물을 생산하고 출판합니다.<br>서울시립미술관이 소장한 작품 <a href="collection.html">6,287</a>점을 살펴보세요.
+                </p>
+            </div>
+            <img src="img/spiral path_top.png" alt="background" class="background animate" data-animate="motion">
+        </div>
+        
+        <div class="grid-container">
+            <div class="columns">
+
+                <div class="column column-reverse">
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img9.webp" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span style="padding-top:10px;">Sensory Experiments</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img03.png" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">We Values Driven, Just Like You</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img8.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">We Deal in Curiosity, Freedom</span> </figcaption>
+                    </figure>
+                    
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img9.webp" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Sensory Experiments</span> </figcaption>
+                    </figure>
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img8.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">We Deal in Curiosity, Freedom</span> </figcaption>
+                    </figure>
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img03.png" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">We Values Driven,Just Like You</span> </figcaption>
+                    </figure>
+                    
+
+                </div>
+
+                <div class="column">
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img4.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">We Deal in Curiosity, Freedom</span> </figcaption>
+                    </figure>
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img5.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Capital-theatre<br>Multi Sensory Experience</span> </figcaption>
+                    </figure>
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img09.png" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Sensory Experiments</span> </figcaption>
+                    </figure>
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img2.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">We Deal in Curiosity, Freedom</span> </figcaption>
+                    </figure>
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img5.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Capital-theatre<br>Multi Sensory Experience</span> </figcaption>
+                    </figure>
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img09.png" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Sensory Experiments</span> </figcaption>
+                    </figure>
+
+                </div>
+
+                <div class="column column-reverse">
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img13.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Untitled, 2014.</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img15.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">ACTS OF IMAGINATION<br>Multi Sensory Experience</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img14.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">ACTS OF IMAGINATION</span> </figcaption>
+                    </figure>
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img13.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Untitled, 2014.</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img15.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">ACTS OF IMAGINATION<br>Multi Sensory Experience</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img14.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">ACTS OF IMAGINATION</span> </figcaption>
+                    </figure>
+                </div>
+
+                <div class="column">
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img12..jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Last Dance, 2018.</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img10..png" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Last Dance, 2018.</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img20.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">ACTS OF IMAGINATION</span> </figcaption>
+                    </figure>
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img17.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Last Dance, 2018.</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img10..png" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">Last Dance, 2018.</span> </figcaption>
+                    </figure>
+
+                    <figure class="column__item">
+                        <div class="column__item-imgwrap">
+                            <img src="img/collection/img13.jpg" alt="" title="" height="" width="" />
+                        </div>
+                        <figcaption class="column__item-caption"> <span class="caption-text">ACTS OF IMAGINATION</span> </figcaption>
+                    </figure>
+                </div>
+
+            </div>
+        <div class="grid-fade-wrapper">
+            <div class="load-more">
+                <a href="collection.html" class="more-button">+ More</a>
+            </div>
+            <div class="fade-bottom"></div>
+        </div>
+    </section>    
+
+    <section class="docent-intro" >
+        <div class="textBox animate" data-animate="motion">
+            <h2 class="title en" data-splitting>Meet Our <br class="on">Audio <br class="on2">Guide</h2>
+            <p class="content" data-splitting="lines">서울시립미술관에서는 미술관 관람객의 전시에 대한 이해를 돕기 위해<br class="on">
+            전시 및 작품에 대한 설명을 음성(국문, 영문)으로 서비스하고 있습니다.</p>
+        </div>
+    </section>
+
+    <!-- 도슨트 페이지 -->
+    <section class="docent">
+        <div class="docent-header">
+        <div class="text">
+            <h2 class="title">Audio Guide</h2>
+            <p class="content"><span>도슨트</span>와 함께,<br>더욱 더 생생한 작품 속 세상을 만나보세요!</p>
+        </div>
+        <button><a href="#" class="docent-button">+ Explore</a></button>
+        </div>
+    <!-- partial:index.partial.html -->
+    
+        <div class="boxes">
+            <div class="box" style="--src: url(img/docent/img01.png)">
+                <span>1</span>
+                <img src="img/docent/img01.png"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.png" alt="">
+                </a>
+            </div>
+            <div class="box" style="--src: url(img/docent/img02.png)">
+                <span>2</span>
+                <img src="img/docent/img02.PNG"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.svg" alt="">
+                </a>
+            </div>
+            <div class="box" style="--src: url(img/docent/img03.png)">
+                <span>3</span>
+                <img src="img/docent/img03.PNG"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.svg" alt="">
+                </a>
+            </div>
+            <div class="box" style="--src: url(img/docent/img04.png)">
+                <span>4</span>
+                <img src="img/docent/img04.PNG"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.svg" alt="">
+                </a>
+            </div>
+            <div class="box" style="--src: url(img/docent/img05.png)">
+                <span>5</span>
+                <img src="img/docent/img05.png"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.svg" alt="">
+                </a>
+            </div>
+            <div class="box" style="--src: url(img/docent/img06.png)">
+                <span>6</span>
+                <img src="img/docent/img06.png"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.svg" alt="">
+                </a>
+            </div>
+            <div class="box" style="--src: url(img/docent/img07.png)">
+                <span>7</span>
+                <img src="img/docent/img07.png"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.svg" alt="">
+                </a>
+            </div>
+            <div class="box" style="--src: url(img/docent/img08.png)">
+                <span>8</span>
+                <img src="img/docent/img08.png"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.svg" alt="">
+                </a>
+            </div>
+            <div class="box" style="--src: url(img/docent/img09.png)">
+                <span>9</span>
+                <img src="img/docent/img09.PNG"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.svg" alt="">
+                </a>
+            </div>
+            <div class="box" style="--src: url(img/docent/img10.png)">
+                <span>10</span>
+                <img src="img/docent/img10.PNG"/>
+                <div class="equalizer">
+                    <div class="bar bar1"></div>
+                    <div class="bar bar2"></div>
+                    <div class="bar bar3"></div>
+                    <div class="bar bar4"></div>
+                    <div class="bar bar5"></div>
+                </div>
+                <a href="#" class="play-btn">
+                    <img src="img/play-button2.svg" alt="">
+                </a>
+            </div>
+            <div class="controls">
+                <button class="next" aria-label="Previous album">
+                <img src="img/arr_left.svg" alt="Previous album">
+                </button>
+                <button class="prev" aria-label="Next album">
+                <img src="img/arr_right.svg" alt="Next album">
+                </button>
+            </div>
+        </div>
+        <div class="drag-proxy"></div>
+
+        <div class="grid-fade-wrapper">
+        <div class="fade-bottom"></div>
+        </div>
+    </section>
+
+    <!-- 프로그램 페이지 -->
+    <section class="various">
+        <div class="inner">
+            <div class="textBox animate" data-animate="motion">
+                <h2 class="en" data-splitting>Programs <br class="on">& Events</h2>
+                <p class="content" data-splitting="lines">서울시립미술관은 관람객의 전시와 프로그램에 대한 이해를 돕기<br class="on">위해 다채로운 콘텐츠와 함께 관련 설명을 시각적으로 제공합니다.</p>
+            </div>
+        </div>
+    </section>
+    <section class="program animate" data-animate="motion">
+        <div class="inner">
+            <div class="textBo animate" data-animate="motion">
+                <h2 class="en" data-splitting>Programs</h2>
+                <p class="content" data-splitting="lines">서울시립미술관은 어린이부터 성인까지 <br class="on">모두를 위한 교육·체험 프로그램을 운영합니다. <br>현재 진행 중인 다양한 문화예술 프로그램에 참여해보세요.</p>
+            </div>
+            <ul class="marquee-wrap pc">
+                    <li>
+                        <a href="#">
+                            <img src="img/program1.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《어린이 감상 워크숍: 색으로 말해요</b></p>
+                                <p>어린이들이 색으로 감정을 표현하며 전시 작품과 <br> 소통하는 미술 놀이 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program2.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《시민 큐레이터: 나의 기획전 만들기》</b></p>
+                                <p>시민이 직접 기획 아이디어를 제안하고 모의 전시 <br>를 설계해보는 참여형 교육입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program3.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《예술로 치유하는 마음: 감정 드로잉》</b></p>
+                                <p>정신건강 전문가와 함께 감정을 주제로 자유롭게 <br> 그림을 그리며 예술치유를 경험합니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program4.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《밤의 미술관: 야간 투어&퍼포먼스》</b></p>
+                                <p>미술관을 둘러보고 배우들과 함께하는 전시 기반 <br>퍼포먼스를 감상하는 야간 특별 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program5.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《전시와 함께하는 인문학 강의》</b></p>
+                                <p>전시주제와 연결된 인문학자들의 강연으로 작품에 <br> 대한 깊이 있는 해석을 제공합니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program6.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《어르신 미술학교: 추억을 그리다》</b></p>
+                                <p>시니어 세대를 위한 미술수업으로, 삶의 이야기를 <br> 시각적으로 표현해보는 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program7.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《미술관 속 가족 소풍》</b></p>
+                                <p>온 가족이 함께 전시를 관람하고 미션을 수행 <br>하며 즐기는 가족 참여형 체험입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program8.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《청소년 예술 토론: 작품 속 오늘을 말하다》</b></p>
+                                <p>청소년들이 현대미술 작품을 통해 사회문제에 대해 <br> 토론하고 자신의 생각을 나누는 시간입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program9.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《시각장애인을 위한 촉각 전시 해설》</b></p>
+                                <p>시각장애인을 위한 점자도슨트 및 촉각요소가 포함된<br> 전시 해설 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program10.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《비엔날레 따라잡기: 현대미술 입문반》</b></p>
+                                <p>현대미술의 흐름을 쉽고 재밌게 배우는 시민 대상 <br> 입문 강의 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program11.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《드로잉 산책: 정원 속 예술기록》</b></p>
+                                <p>미술관 야외정원에서 자연을 느끼며 자유롭게 <br> 드로잉을 기록하는 오픈 클래스입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program12.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《큐레이터와의 대화》</b></p>
+                                <p>전시 담당 큐레이터가 직접 들려주는 비하인드 <br> 스토리와 작품 해설을 듣는 시간입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program13.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《서울시립미술관 창작스쿨》</b></p>
+                                <p>지역 청년 아티스트를 대상의 장기 창작 워크숍<br> 및 멘토링 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program14.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《예술+기술: AI로 나만의 작품 만들기》</b></p>
+                                <p>AI 기반 툴을 활용해 자신만의 디지털 예술작품을<br> 만들어보는 테크+아트 체험 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program15.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《내 목소리를 담다: 사운드아트 워크숍》</b></p>
+                                <p>일상 속 소리와 자신의 목소리를 활용해 사운드아트<br> 작품을 만들어보는 창작형 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+            </ul>
+            <ul class="marquee-wrap mobile">
+                    <li>
+                        <a href="#">
+                            <img src="img/program1.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《어린이 감상 워크숍: 색으로 말해요</b></p>
+                                <p>어린이들이 색으로 감정을 표현하며 전시 작품과 <br> 소통하는 미술 놀이 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program2.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《시민 큐레이터: 나의 기획전 만들기》</b></p>
+                                <p>시민이 직접 기획 아이디어를 제안하고 모의 전시 <br>를 설계해보는 참여형 교육입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program3.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《예술로 치유하는 마음: 감정 드로잉》</b></p>
+                                <p>정신건강 전문가와 함께 감정을 주제로 자유롭게 <br> 그림을 그리며 예술치유를 경험합니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program4.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《밤의 미술관: 야간 투어&퍼포먼스》</b></p>
+                                <p>미술관을 둘러보고 배우들과 함께하는 전시 기반 <br>퍼포먼스를 감상하는 야간 특별 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program5.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《전시와 함께하는 인문학 강의》</b></p>
+                                <p>전시주제와 연결된 인문학자들의 강연으로 작품에 <br> 대한 깊이 있는 해석을 제공합니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program6.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《어르신 미술학교: 추억을 그리다》</b></p>
+                                <p>시니어 세대를 위한 미술수업으로, 삶의 이야기를 <br> 시각적으로 표현해보는 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program7.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《미술관 속 가족 소풍》</b></p>
+                                <p>온 가족이 함께 전시를 관람하고 미션을 수행 <br>하며 즐기는 가족 참여형 체험입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program8.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《청소년 예술 토론: 작품 속 오늘을 말하다》</b></p>
+                                <p>청소년들이 현대미술 작품을 통해 사회문제에 대해 <br> 토론하고 자신의 생각을 나누는 시간입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program9.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《시각장애인을 위한 촉각 전시 해설》</b></p>
+                                <p>시각장애인을 위한 점자도슨트 및 촉각요소가 포함된<br> 전시 해설 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program10.JPG" alt="">
+                            <div class="txt">
+                                <p><b>《비엔날레 따라잡기: 현대미술 입문반》</b></p>
+                                <p>현대미술의 흐름을 쉽고 재밌게 배우는 시민 대상 <br> 입문 강의 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program11.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《드로잉 산책: 정원 속 예술기록》</b></p>
+                                <p>미술관 야외정원에서 자연을 느끼며 자유롭게 <br> 드로잉을 기록하는 오픈 클래스입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program12.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《큐레이터와의 대화》</b></p>
+                                <p>전시 담당 큐레이터가 직접 들려주는 비하인드 <br> 스토리와 작품 해설을 듣는 시간입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program13.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《서울시립미술관 창작스쿨》</b></p>
+                                <p>지역 청년 아티스트를 대상의 장기 창작 워크숍<br> 및 멘토링 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program14.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《예술+기술: AI로 나만의 작품 만들기》</b></p>
+                                <p>AI 기반 툴을 활용해 자신만의 디지털 예술작품을<br> 만들어보는 테크+아트 체험 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/program15.jpg" alt="">
+                            <div class="txt">
+                                <p><b>《내 목소리를 담다: 사운드아트 워크숍》</b></p>
+                                <p>일상 속 소리와 자신의 목소리를 활용해 사운드아트<br> 작품을 만들어보는 창작형 프로그램입니다.</p>
+                            </div>
+                        </a>
+                    </li>
+            </ul>
+            <a href="exhibition.html" class="more-button" style="visibility: hidden;">+ MORE</a>
+        </div>
+        <div class="marquee-right">
+            <div class="marquee-track en">
+                <h2 class="marquee-text">SEOUL MUSEUM OF ART • SEOUL MUSEUM OF ART • SEOUL MUSEUM OF ART • </h2>
+                <h2 class="marquee-text">SEOUL MUSEUM OF ART • SEOUL MUSEUM OF ART • SEOUL MUSEUM OF ART • </h2>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="transition-about"></section>
+    <div class="cursor-follow">
+            <span>View</span>
+    </div>
+    <section class="allAbout">
+        <div class="about">
+        <a href="about.html" class="teaser about" data-show-cursor>
+            <div class="teaser-title">
+            <h2 class="title en2 animate" data-animate="motion">About us</h2>
+            <span class="sub-title animate" data-animate="motion">서울시립미술관 소개</span>
+            <span class="content animate" data-animate="motion">서울시립미술관은 시대와 미술의 변화에 부응하고,<br class="on">서로를 채우며 성장해 가는 네트워크 미술관입니다.</span>
+            </div>
+        </a>
+        </div>
+        <div class="newsletter">
+            <a href="notice.html" class="teaser newsletter" data-show-cursor>
+                <div class="teaser-title">
+                <h2 class="title en2 animate" data-animate="motion">News</h2>
+                <span class="sub-title animate" data-animate="motion">전시관 소식</span>
+                <span class="content animate" data-animate="motion">서울시립미술관의 다양한 전시와 프로그램 소식을 구독해보세요.<br class="on">미술관의 최근 소식과 변경된 일정을 찾아보세요.</span>
+                </div>
+            </a>
+        </div>
+        <div class="visit">
+            <a href="#" class="teaser visit" data-show-cursor>
+                <div class="teaser-title">
+                <h2 class="title en2 animate" data-animate="motion">FAQ</h2>
+                <span class="sub-title animate" data-animate="motion">자주 묻는 질문</span>
+                <span class="content animate" data-animate="motion">서울시립미술관은 모든 관람객이 포용적이고 환영 받는 환경에서 <br class="on"> 전시와 미술관을 온전히 경험할 수 있도록 노력합니다. <br class="on">이를 위해 다양한 접근성 지원 프로그램을 제공합니다.</span>
+                </div>
+            </a>
+        </div>
+    </section>
+    <div id="footer"></div>
+</body>
+</html>

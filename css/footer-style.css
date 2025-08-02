@@ -1,0 +1,109 @@
+@charset "utf-8";
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css");
+@font-face {
+    font-family: 'GHOAS Regular';
+    font-style: normal;
+    font-weight: normal;
+    src: local('GHOAS Regular'), url('Ghoas-lgvZZ.woff') format('woff');
+    }
+
+/* reset */
+* {margin: 0;padding: 0; box-sizing: border-box;}
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, tbody, tfoot, thead, tr, th, td{margin:0;padding:0;}
+h1, h2, h3, h4, h5, h6 {font-weight: 700; font-size: inherit;}
+a {color: inherit; text-decoration: inherit;}
+img {vertical-align: middle;}
+a img {border: none;}
+li {list-style: none;}
+address, em, i {font-style: normal;}
+a:focus {outline: none}
+button:focus {outline: none}
+
+/* 서체 */
+body {font-family: "Pretendard Variable", sans-serif;}
+/* footer */
+footer {background: #000; color: #fff; height: 100vh;}
+footer .inner {overflow: hidden; position: relative; width: 100%; height: 100%; padding: 25px;}
+footer .inner .topBox {display: flex; width: 100%; height: 41%; margin:80px 0 0 30px;}
+footer .inner .topBox .logo {width: 20%; font-size: 20px; font-weight: 600; letter-spacing: 1px;}
+footer .inner .topBox .middle {width: 40%; font-size: 18px; line-height: 1.5;}
+footer .inner .topBox .right {width: 40%;}
+footer .inner .topBox .right ul li {margin-bottom: 27px; line-height: 1.3; font-weight: 200;}
+footer .inner .topBox .right ul li:first-child {font-weight: 500; font-size: 18px;}
+footer .inner .topBox .right ul li:last-child {font-size: 15px; color: #5f5f5f; margin-top: 50px;}
+
+footer .inner .bottomBox {display: flex; font-size: 22px; font-weight: 200; height: 41%; position: absolute; left: 50%; transform: translateX(-50%); top: 41%; z-index: 10; width: 100%; padding-left: 25px; margin-left:30px;}
+footer .inner .bottomBox .left {width: 60%; letter-spacing: 2px;}
+footer .inner .bottomBox .left h3 {width: 70px; border-bottom: 1px solid #fff;}
+footer .inner .bottomBox .right {width: 41.5%; letter-spacing: 1px;}
+footer .inner .bottomBox .right h3 {width: 185px; border-bottom: 1px solid #fff; margin-bottom: 10px;}
+footer .inner .bottomBox .right ul {display: flex; justify-content: space-between; width: 150px;}
+footer .inner .bottomBox .right ul li {width: 33%;}
+footer .inner .title {height: 18%; width: 1920px; position: absolute; bottom: 0; left: 0; z-index: 2; text-align: center;}
+footer .inner .title h3 {font-size: 160px; font-weight: normal; letter-spacing: -7%; color: #ffffff;}
+footer .inner .gradation {position: absolute; bottom: 0; left: 0; z-index: 1; opacity: 0.7;}
+footer .inner .spiral {position: absolute; left: -470px; bottom: -75%; z-index: 0; opacity: 0.5;}
+
+
+/* 마퀴 래퍼 스타일 */
+footer .inner .title {
+    overflow: hidden;
+    height: 18%;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+  }
+  
+  footer .inner .title .marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee-slide 60s linear infinite;
+  }
+  
+  footer .inner .title h3 {
+    font-size: 160px;
+    font-weight: normal;
+    letter-spacing: -7%;
+    color: #ffffff;
+    display: inline-block;
+    padding-right: 100px; /* 글자 사이 여백 */
+  }
+  
+  /* 슬라이드 키프레임 */
+  @keyframes marquee-slide {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+
+
+
+  @media screen and (max-width: 768px){
+    footer .inner .topBox {display: flex; justify-content: space-between; margin: 80px 0 0;}
+    footer .inner .topBox .logo {width: 50%;}
+    footer .inner .topBox .middle {display: none;}
+    footer .inner .topBox .right {width: 50%;}
+    footer .inner .bottomBox {display: flex; justify-content: space-between; padding: 0 25px 0; margin: 0;}
+    footer .inner .bottomBox .left {width: 50%;}
+    footer .inner .bottomBox .right {width: 50%;}
+    footer .inner .topBox .right ul li:nth-child(3) p:nth-child(2) {font-size: clamp(12px, 3.12vw, 16px);}
+    footer .inner .topBox .right ul li:last-child {margin-top: 0;}
+    footer .inner .topBox .right ul li:nth-child(3) {margin-bottom: 10px;}
+  }
+
+  @media screen and (max-width: 480px){
+
+  }
+
+  @media screen and (max-width: 420px){
+    footer .inner .topBox .right {width: 100%;}
+    footer .inner .topBox .logo {display: none;}
+    footer .inner .bottomBox .left {display: none;}
+    footer .inner .bottomBox {top: 60%;}
+  }

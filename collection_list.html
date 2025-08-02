@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소장품 목록</title>
+    <link rel="stylesheet" href="css/collection_list-style.css">
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/scrolla.jquery.min.js"></script>
+    <script src="js/collection_list-script.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+
+</head>
+< class="sub-page">
+    <div id="header"></div>
+    <section class="art1">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>평면·시각 예술</h1>
+                    <p>2차원 기반의 정적 시각 표현 중심</p>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="#">회화</a></li>
+                        <li><a href="#">한국화</a></li>
+                        <li><a href="#">드로잉</a></li>
+                        <li><a href="#">판화</a></li>
+                        <li><a href="#">사진</a></li>
+                        <li><a href="#">디자인</a></li>
+                        <li><a href="#">서예</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="artist" style="opacity: 0;">
+                <a href="">
+                    <p class="img"><img src="img/collection_list/p1.png" alt=""></p>
+                    <div class="textBox">
+                        <p class="tit">소장품 Collector</p>
+                        <p class="text">Roy Carson</p>
+                    </div>
+                    <p class="rightImg"><img src="img/collection_list/right.png" alt=""></p>
+                </a>
+            </div>
+            <div class="slider">
+                <div class="slides">
+                    <div class="poster big">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-1.jpg" alt="">
+                        </div>
+                        <p>Portrait of an artist</p>
+                        <span><b>David Hockney</b> | 1972<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-2.jpg" alt="">
+                        </div>
+                        <p>TAILSMAN</p>
+                        <span><b>KATHERINE BERNHARDT</b> | 2024<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-6.jpg" alt="">
+                        </div>
+                        <p>Modena Paintings</p>
+                        <span><b>Jean-Michel Basquiat</b> | 1981<br>아크릴, 오일스틱, 스프레이 페인트</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-3.jpg" alt="">
+                        </div>
+                        <p>물랭 루주, 영원히</p>
+                        <span><b>Michel Delacroix</b> | 1996<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-4.jpg" alt="">
+                        </div>
+                        <p>Bond Street</p>
+                        <span><b>John walsom</b> | 1979<br>유화</span>
+                    </div>
+                    
+                    <div class="poster big">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-1.jpg" alt="">
+                        </div>
+                        <p>Portrait of an artist</p>
+                        <span><b>David Hockney</b> | 1972<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-2.jpg" alt="">
+                        </div>
+                        <p>TAILSMAN</p>
+                        <span><b>KATHERINE BERNHARDT</b> | 2024<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-6.jpg" alt="">
+                        </div>
+                        <p>Modena Paintings</p>
+                        <span><b>Jean-Michel Basquiat</b> | 1981<br>아크릴, 오일스틱, 스프레이 페인트</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-3.jpg" alt="">
+                        </div>
+                        <p>물랭 루주, 영원히</p>
+                        <span><b>Michel Delacroix</b> | 1996<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection_list/2-4.jpg" alt="">
+                        </div>
+                        <p>Bond Street</p>
+                        <span><b>John walsom</b> | 1979<br>유화</span>
+                    </div>
+                </div>
+            </div>
+            <div class="direction">
+                <button class="arrow left"><img src="img/collection_list/Vector l.png" alt=""></button>
+                <button class="arrow right"><img src="img/collection_list/Vector r.png" alt=""></button>
+            </div>
+        </div>
+    </section>
+    <section class="art2">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>평면·시각 예술</h1>
+                    <p>2차원 기반의 정적 시각 표현 중심</p>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="#">회화</a></li>
+                        <li><a href="#">한국화</a></li>
+                        <li><a href="#">드로잉</a></li>
+                        <li><a href="#">판화</a></li>
+                        <li><a href="#">사진</a></li>
+                        <li><a href="#">디자인</a></li>
+                        <li><a href="#">서예</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="artist">
+                <a href="">
+                    <p class="img"><img src="img/collection_list/p1.png" alt=""></p>
+                    <div class="textBox">
+                        <p class="tit">소장품 Collector</p>
+                        <p class="text">Roy Carson</p>
+                    </div>
+                    <p class="rightImg"><img src="img/collection_list/right.png" alt=""></p>
+                </a>
+            </div>
+            <div class="slider">
+                <div class="slides">
+                    <div class="topPicture">
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection_list/2-1.jpg" alt="">
+                            </div>
+                            <p>Portrait of an artist</p>
+                            <span><b>David Hockney</b> | 1972<br>유화</span>
+                        </div>
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection_list/2-2.jpg" alt="">
+                            </div>
+                            <p>TAILSMAN</p>
+                            <span><b>KATHERINE BERNHARDT</b> | 2024<br>유화</span>
+                        </div>
+                    </div>
+                    <div class="botPicture">
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection_list/2-6.jpg" alt="">
+                            </div>
+                            <p>Modena Paintings</p>
+                            <span><b>Jean-Michel Basquiat</b> | 1981<br>아크릴, 오일스틱, 스프레이 페인트</span>
+                        </div>
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection_list/2-3.jpg" alt="">
+                            </div>
+                            <p>물랭 루주, 영원히</p>
+                            <span><b>Michel Delacroix</b> | 1996<br>유화</span>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+            <div class="direction">
+                <button class="arrow left"><img src="img/collection_list/Vector l.png" alt=""></button>
+                <button class="arrow right"><img src="img/collection_list/Vector r.png" alt=""></button>
+            </div>
+        </div>
+    </section>
+    <div class="content">
+        <div class="top1">
+            <ul class="top-slider">
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/1.png" alt=""></p>
+                        <p class="text">Play within a Play and Me</p>
+                        <span><b>David Hockney</b> | 2025<br>아크릴, 캔버스</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/2.png" alt=""></p>
+                        <p class="text">The Actor</p>
+                        <span><b>David Hockney</b> | 1963<br>아크릴, 캔버스</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/3.png" alt=""></p>
+                        <p class="text">FULL BLOOM</p>
+                        <span><b>David Hockney</b> | 2020<br>아이패드 페인팅, 종이 인쇄</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/4.png" alt=""></p>
+                        <p class="text">RNB</p>
+                        <span><b>신창용</b> | 2024<br>아크릴, 캔버스</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/5.png" alt=""></p>
+                        <p class="text">Less is Known than People Think</p>
+                        <span><b>David Hockney</b> | 2024<br>아크릴, 캔버스</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="bottom">
+            <ul>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/6.png" alt=""></p>
+                        <p class="text">Group massage</p>
+                        <span><b>Dana Schutz</b> | 2009<br>유화</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/10.png" alt=""></p>
+                        <p class="text">Floating Family</p>
+                        <span><b>이상원</b> | 2024<br>캔버스, 유화</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/8.png" alt=""></p>
+                        <p class="text">Kiki with Leopard in My Studio</p>
+                        <span><b>Jonas Wood</b> | 2020<br>아크릴 유화, 캔버스</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/9.png" alt=""></p>
+                        <p class="text">Kitchen on Palms</p>
+                        <span><b>Jonas Wood</b> | 2008<br>유화</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/7.png" alt=""></p>
+                        <p class="text">Floating Family</p>
+                        <span><b>이상원</b> | 2024<br>캔버스, 유화</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="bottom">
+            <ul>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/14.png" alt=""></p>
+                        <p class="text">The Unsaid</p>
+                        <span><b>Lorraine Christie</b> | 1986<br>유화, 린넨</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/12.png" alt=""></p>
+                        <p class="text">Pop Coca & Mouse</p>
+                        <span><b>Euger Philippe</b> | 2022<br>아크릴, 혼합 재료</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/13.png" alt=""></p>
+                        <p class="text">“Tulips” Serigraph 1</p>
+                        <span><b>Raymond Argumedo</b> | 2021<br>아크릴, 실크스크린</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/11.png" alt=""></p>
+                        <p class="text">Swiss Family Traveling</p>
+                        <span><b>Dana Schutz</b> | 2015<br>유화</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <p class="img"><img src="img/collection_list/15.png" alt=""></p>
+                        <p class="text">Falling Apart</p>
+                        <span><b>Lewis Crow</b> | 2009<br>캔버스, 아크릴</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <ul class="number">
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+            <li>4</li>
+            <li>5</li>
+            <li><img src="img/collection_list/rbtn1.png" alt=""></li>
+            <li><img src="img/collection_list/rbtn2.png" alt=""></li>
+        </ul>
+    </div>
+    <div id="footer2"></div>
+
+    <script>
+    function setupAutoSlider() {
+      const slider = document.querySelector(".top-slider");
+      const slides = document.querySelectorAll(".top-slider li");
+      const totalSlides = slides.length;
+  
+      let currentIndex = 0;
+      let intervalId;
+  
+      function goToSlide(index) {
+        const movePercent = index * (100 / totalSlides);
+        slider.style.transform = `translateX(-${movePercent}%)`;
+      }
+  
+      function startSlider() {
+        if (!intervalId) {
+          intervalId = setInterval(() => {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            goToSlide(currentIndex);
+          }, 3000);
+        }
+      }
+  
+      function stopSlider() {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+  
+      // 초기 슬라이드 설정
+      goToSlide(currentIndex);
+  
+      // 480px 이하일 때만 시작
+      if (window.innerWidth <= 480) {
+        startSlider();
+      }
+  
+      // 리사이즈 시 슬라이더 ON/OFF
+      window.addEventListener("resize", () => {
+        if (window.innerWidth <= 480) {
+          startSlider();
+        } else {
+          stopSlider();
+        }
+      });
+    }
+  
+    document.addEventListener("DOMContentLoaded", setupAutoSlider);
+  </script>
+</body>
+</html>

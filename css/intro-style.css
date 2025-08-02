@@ -1,0 +1,106 @@
+/* reset */
+* {margin: 0;padding: 0; box-sizing: border-box;}
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, tbody, tfoot, thead, tr, th, td{margin:0;padding:0;}
+body {font-family: 'Pretendard', sans-serif;}
+h1, h2, h3, h4, h5, h6 {font-weight: 700; font-size: inherit;}
+a {color: inherit; text-decoration: inherit;}
+img {vertical-align: middle;}
+a img {border: none;}
+li {list-style: none;}
+address, em, i {font-style: normal;}
+a:focus {outline: none}
+button:focus {outline: none}
+
+/* 초기 스타일 CSS에 미리 추가 */
+.intro .img-wrapper,
+.intro .title .mainTitle h1 {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.intro .img-scale-container {
+    transform: scale(1);
+    transform-origin: center center;
+}
+
+
+/* 인트로 영상 */
+/* 이미지 3장 겹침 */
+.intro {
+    position: relative;
+    height: 100vh;
+    background-color: #000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.intro .inner video {
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.intro .inner video .video {width: 100%;}
+.intro .img-scale-container {position: relative; width: 100%; height: auto; transform-origin: center center;}
+.intro .inner .img-wrapper {transform-origin: center center;}
+.intro .inner .img-wrapper .img-layer1 {z-index: 2; width: 70%; height: 100%; margin: 0 auto;}
+.intro .inner .img-wrapper .img-layer1 img {width: 100%; height: 100%;}
+.intro .inner .img-wrapper .img-layer2 {z-index: 3; position: absolute; left: 36.75%; top: 38.3%; width: 27%;}
+.intro .inner .img-wrapper .img-layer2 svg {width: 100%; height: 100%; display: block;}
+
+/* 텍스트 고정 */
+.intro .title { position: fixed; left: 0; bottom: 0; width: 100%; z-index: 1000;  pointer-events: none; color: #fff;}
+.intro .title .inner { width: 98%; margin: 0 auto;}
+.intro .title .mainTitle h1{font-family: "Splash", cursive; font-weight: 400; font-size: 110px; color: #FFF940; text-align: center; padding-right: 0.52em;}
+.intro .title .mainTitle h1 span {letter-spacing: -30px;}
+.intro .title .subTitle h3 {font-size: 20px; font-weight: 600; margin-bottom: 10px; margin-left: 25px;}
+.intro .title .subTitle .smallTitle {font-size: 18px; margin-bottom: 10px; color: #676767; font-weight: 600; margin-left: 25px;}
+.intro .title .subTitle .bigTitle {font-size: 9.3vw ; font-family: 'GHOAS', sans-serif; letter-spacing: -0.365vw; width: 100%; text-align: center; white-space: nowrap; color: #fff;}
+
+
+
+/* 480px 이하 (작은 스마트폰 등) */
+@media screen and (max-width: 480px) {
+    .intro .inner video {
+        width: auto;
+        height: 100%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    .intro .inner .img-scale-container {opacity: 0;}
+}
+
+/* 768px 이하 (태블릿 세로, 큰 모바일) */
+@media screen and (min-width: 481px) and (max-width: 768px) {
+    .intro {padding: 0;}
+    .intro .inner video {
+        width: auto;
+        height: 80%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    .intro .inner .img-scale-container {opacity: 0;}
+    .intro .title {bottom: 10%;}
+}
+
+/* 1024px 이하 (태블릿 가로, 작은 노트북) */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+    .intro .title {bottom: 2vw;}
+}
+
+@media (max-width: 768px) {
+    .intro {
+        position: relative !important;
+        transform: none !important;
+    }
+    .intro .title {
+        position: absolute !important;
+    }
+}

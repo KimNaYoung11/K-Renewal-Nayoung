@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소장품 검색</title>
+    <link rel="stylesheet" href="css/collection-style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/scrolla.jquery.min.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/collection-script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+    
+
+</head>
+<body class="sub-page">
+    <div id="header"></div>
+    <div class="collectionWrap">
+            <section class="search-wrap">
+        <div class="inner">
+            <h2>소장품 검색</h2>
+            <!-- ✅ 검색창 + 버튼 영역 -->
+            <div class="search_bar">
+                <input type="text" class="search_input" placeholder="작품명 또는 작가명을 검색해주세요." />
+                <button class="search_btn">검색</button>
+                <button class="detail_btn">상세검색 </button>
+                </div>
+            <!-- ✅ 선택된 항목 표시 영역 -->
+            <div class="detail_filter_wrap">
+            <div class="selected_filter_wrap">
+                <p class="count">선택한 조건 (총 <span id="selectedCount">0</span>건)</p>
+                <div class="selected_tags" id="selectedTags"></div>
+            </div>
+            <!-- ✅ 전체 필터 드롭다운 -->
+            <div class="filter_section">
+                <select class="filter" data-type="작가">
+                    <option disabled selected>작가</option>
+                    <option value="김환기">김환기</option>
+                    <option value="이중섭">이중섭</option>
+                    <option value="박수근">박수근</option>
+                    <option value="천경자">천경자</option>
+                    <option value="백남준">백남준</option>
+                </select>
+                <select class="filter" data-type="제작년도">
+                    <option disabled selected>제작년도</option>
+                    <option value="1920년대">1920년대</option>
+                    <option value="1950년대">1950년대</option>
+                    <option value="1980년대">1980년대</option>
+                    <option value="2000년대">2000년대</option>
+                    <option value="2020년대">2020년대</option>
+                </select>
+                <select class="filter" data-type="제작 완료년도">
+                    <option disabled selected>제작 완료년도</option>
+                    <option value="2019">2019</option>
+                    <option value="2020">2020</option>
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                </select>
+                <select class="filter" data-type="수집년도">
+                    <option disabled selected>수집년도</option>
+                    <option value="2010">2010</option>
+                    <option value="2015">2015</option>
+                    <option value="2020">2020</option>
+                    <option value="2022">2022</option>
+                </select>
+                <select class="filter" data-type="수집 완료년도">
+                    <option disabled selected>수집 완료년도</option>
+                    <option value="2020">2020</option>
+                    <option value="2021">2021</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                </select>
+                <select class="filter" data-type="재료">
+                    <option disabled selected>재료</option>
+                    <option value="유화">유화</option>
+                    <option value="수채화">수채화</option>
+                    <option value="디지털 프린트">디지털 프린트</option>
+                    <option value="목판화">목판화</option>
+                    <option value="혼합재료">혼합재료</option>
+                </select>
+                <select class="filter" data-type="전시장소">
+                    <option disabled selected>전시 장소</option>
+                    <option value="본관 1층">본관 1층</option>
+                    <option value="본관 2층">본관 2층</option>
+                    <option value="북서울미술관">북서울미술관</option>
+                    <option value="SeMA 벙커">SeMA 벙커</option>
+                </select>
+                <select class="filter" data-type="부문">
+                    <option disabled selected>부문</option>
+                    <option value="회화">회화</option>
+                    <option value="조각">조각</option>
+                    <option value="설치">설치</option>
+                    <option value="사진">사진</option>
+                    <option value="미디어">미디어</option>
+                </select>
+                <div class="btn_area">
+                    <button id="resetBtn" class="reset-btn">검색 초기화</button>
+                    <button class="apply_btn">적용</button>
+                </div>
+            </div>
+        </div>
+    </select>
+    <sention class="gallery-section">
+        <div class="inner">
+            <!-- ✅ 결과 요약 + 정렬 영역 -->
+            <div class="result_bar">
+                <p class="result_count"><b>검색어 </b>의 결과가 총 <strong id="resultCount">0</strong>건입니다.</p>
+                <div class="sort_controls">
+                    <label>
+                        <p>랜덤 보기</p>
+                        <select id="sortFilter">
+                            <option value="latest">최신순</option>
+                            <option value="date">날짜순</option>
+                            <option value="title">제목순</option>
+                            <option value="artist">작가명순</option>
+                        </select>
+                        <button class="apply_btn2">적용</button>
+                    </label>
+                </div>
+            </div>
+            <div class="gridContainer">
+            <!-- 왼쪽 슬라이드 이미지 -->
+                <div class="left">
+                    <div class="slider">
+                        <div class="slide-track">
+                            <p class="img"><img src="img/collection/1.png" alt="새로 들어온 소장품1"></p>
+                            <p class="img"><img src="img/collection/1-5.png" alt="새로 들어온 소장품4"></p>
+                            <p class="img"><img src="img/collection/1-4.png" alt="새로 들어온 소장품4"></p>
+                            <p class="img"><img src="img/collection/1-3.png" alt="새로 들어온 소장품3"></p>
+                            <p class="img"><img src="img/collection/1-2.png" alt="새로 들어온 소장품2"></p>
+                        </div>
+                        <P class="text">새로 들어온 소장품</P>
+                        <button class="prev">‹</button>
+                        <button class="next">›</button>
+                        <div class="dots"></div>
+                    </div>
+                    <div class="bottomLeft">
+                        <p class="img">
+                            <img src="img/collection/8.png" alt="공예">
+                            <span class="overlay-text">공예</span>
+                        </p>
+                        <p class="img">
+                            <img src="img/collection/9.png" alt="서예">
+                            <span class="overlay-text">서예</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="right">
+                    <div class="artGrid">
+                        <p class="img">
+                            <img src="img/collection/2.png" alt="유화">
+                            <span class="overlay-text">유화</span>
+                        </p>
+                        <p class="img">
+                            <img src="img/collection/3.png" alt="한국화">
+                            <span class="overlay-text">한국화</span>
+                        </p>
+                        <p class="img">
+                            <img src="img/collection/4.png" alt="사진">
+                            <span class="overlay-text">사진</span>
+                        </p>
+                        <p class="img">
+                            <img src="img/collection/5.png" alt="드로잉/판화/디자인">
+                            <span class="overlay-text">드로잉/판화/디자인</span>
+                        </p>
+                        <p class="img">
+                            <img src="img/collection/6.png" alt="미디어아트">
+                            <span class="overlay-text">미디어아트</span>
+                        </p>
+                        <p class="img">
+                            <img src="img/collection/7.png" alt="조각">
+                            <span class="overlay-text">조각</span>
+                        </p>
+                    </div>
+                    <!-- 하단 오른쪽: 텍스트 정보 -->
+                    <div class="bottomRight">
+                        <p>서울 시립미술관의 대표 작품을 ‘소장품 하이라이트’에서 만나볼 수 있습니다. <br>
+                        개별 작품의 감상과 더불어 1985년부터 조성된 미술관의 소장품을 통해<br>
+                        서울시립미술관의 과거와 현재, 미애를 조망해 볼 수 있습니다.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </sention>
+    <section class="art1">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>평면·시각 예술</h1>
+                    <p>2차원 기반의 정적 시각 표현 중심</p>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="#">회화</a></li>
+                        <li><a href="#">한국화</a></li>
+                        <li><a href="#">드로잉</a></li>
+                        <li><a href="#">판화</a></li>
+                        <li><a href="#">사진</a></li>
+                        <li><a href="#">디자인</a></li>
+                        <li><a href="#">서예</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="topBox">
+                <div class="artist">
+                    <a href="">
+                        <p class="img"><img src="img/collection/p1.png" alt=""></p>
+                        <div class="textBox">
+                            <p class="tit">소장품 Collector</p>
+                            <p class="text">Roy Carson</p>
+                        </div>
+                        <p class="rightImg"><img src="img/collection/right.png" alt=""></p>
+                    </a>
+                </div>
+                <div class="moreBtn">
+                    <a href="collection_list.html">
+                        <p class="tit">더보기</p>
+                        <p class="img"><img src="img/collection/more.png" alt=""></p>
+                    </a>
+                </div>
+            </div> 
+            <div class="slider">
+                <div class="slides">
+                    <div class="poster big">
+                        <a href="collection_list.html">
+                            <div class="img-wrapper">
+                                <img src="img/collection/2-1.jpg" alt="">
+                            </div>
+                        </a>
+                        <p>Portrait of an artist</p>
+                        <span><b>David Hockney</b> | 1972<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/2-2.jpg" alt="">
+                        </div>
+                        <p>TAILSMAN</p>
+                        <span><b>KATHERINE BERNHARDT</b> | 2024<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/2-6.jpg" alt="">
+                        </div>
+                        <p>Modena Paintings</p>
+                        <span><b>Jean-Michel Basquiat</b> | 1981<br>아크릴, 오일스틱, 스프레이 페인트</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/2-3.jpg" alt="">
+                        </div>
+                        <p>물랭 루주, 영원히</p>
+                        <span><b>Michel Delacroix</b> | 1996<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/2-4.jpg" alt="">
+                        </div>
+                        <p>Bond Street</p>
+                        <span><b>John walsom</b> | 1979<br>유화</span>
+                    </div>
+                    
+                    <div class="poster big">
+                        <div class="img-wrapper">
+                            <img src="img/collection/2-1.jpg" alt="">
+                        </div>
+                        <p>Portrait of an artist</p>
+                        <span><b>David Hockney</b> | 1972<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/2-2.jpg" alt="">
+                        </div>
+                        <p>TAILSMAN</p>
+                        <span><b>KATHERINE BERNHARDT</b> | 2024<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/2-6.jpg" alt="">
+                        </div>
+                        <p>Modena Paintings</p>
+                        <span><b>Jean-Michel Basquiat</b> | 1981<br>아크릴, 오일스틱, 스프레이 페인트</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/2-3.jpg" alt="">
+                        </div>
+                        <p>물랭 루주, 영원히</p>
+                        <span><b>Michel Delacroix</b> | 1996<br>유화</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/2-4.jpg" alt="">
+                        </div>
+                        <p>Bond Street</p>
+                        <span><b>John walsom</b> | 1979<br>유화</span>
+                    </div>
+                </div>
+            </div>
+            <div class="direction">
+                <button class="arrow left"><img src="img/collection/Vector l.png" alt=""></button>
+                <button class="arrow right"><img src="img/collection/Vector r.png" alt=""></button>
+            </div>
+        </div>
+    </section>
+    <section class="art2">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>평면·시각 예술</h1>
+                    <p>2차원 기반의 정적 시각 표현 중심</p>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="#">회화</a></li>
+                        <li><a href="#">한국화</a></li>
+                        <li><a href="#">드로잉</a></li>
+                        <li><a href="#">판화</a></li>
+                        <li><a href="#">사진</a></li>
+                        <li><a href="#">디자인</a></li>
+                        <li><a href="#">서예</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="topBox">
+                <div class="artist" style="visibility: hidden; opacity: 0;">
+                    <a href="">
+                        <p class="img"><img src="img/collection/p1.png" alt=""></p>
+                        <div class="textBox">
+                            <p class="tit">소장품 Collector</p>
+                            <p class="text">Roy Carson</p>
+                        </div>
+                        <p class="rightImg"><img src="img/collection/right.png" alt=""></p>
+                    </a>
+                </div>
+                <div class="moreBtn">
+                    <a href="collection_list.html">
+                        <p class="tit">더보기</p>
+                        <p class="img"><img src="img/collection/more.png" alt=""></p>
+                    </a>
+                </div>
+            </div>
+            <div class="slider">
+                <div class="slides">
+                    <div class="topPicture">
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/2-1.jpg" alt="">
+                            </div>
+                            <p>Portrait of an artist</p>
+                            <span><b>David Hockney</b> | 1972<br>유화</span>
+                        </div>
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/2-2.jpg" alt="">
+                            </div>
+                            <p>TAILSMAN</p>
+                            <span><b>KATHERINE BERNHARDT</b> | 2024<br>유화</span>
+                        </div>
+                    </div>
+                    <div class="botPicture">
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/2-6.jpg" alt="">
+                            </div>
+                            <p>Modena Paintings</p>
+                            <span><b>Jean-Michel Basquiat</b> | 1981<br>아크릴, 오일스틱, 스프레이 페인트</span>
+                        </div>
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/2-3.jpg" alt="">
+                            </div>
+                            <p>물랭 루주, 영원히</p>
+                            <span><b>Michel Delacroix</b> | 1996<br>유화</span>
+                        </div>
+                    </div>
+                </div> 
+            </div>
+            <div class="direction">
+                <button class="arrow right"><img src="img/collection/next.png" alt=""></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="art1">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>입체·공간 예술</h1>
+                    <p>기술과 디지털 기반의 현대 표현 방식</p>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="#">공예</a></li>
+                        <li><a href="#">조각</a></li>
+                        <li><a href="#">설치</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="topBox">
+                <div class="artist" style="visibility: hidden;">
+                    <a href="">
+                        <p class="img"><img src="img/collection/p2.png" alt=""></p>
+                        <div class="textBox">
+                            <p class="tit">소장품 Collector</p>
+                            <p class="text">Don Torres</p>
+                        </div>
+                        <p class="rightImg"><img src="img/collection/right.png" alt=""></p>
+                    </a>
+                </div>
+                <div class="moreBtn">
+                    <a href="collection_list.html">
+                        <p class="tit">더보기</p>
+                        <p class="img"><img src="img/collection/more.png" alt=""></p>
+                    </a>
+                </div>
+            </div>
+            <div class="slider">
+                <div class="slides">
+                    <div class="poster big">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-1.png" alt="">
+                        </div>
+                        <p>유기적 자연에서 발견한 숨겨진 이면</p>
+                        <span><b>신혜정</b> | 2022<br>순은, 정은, 구리</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-2.png" alt="">
+                        </div>
+                        <p>전통 공예와 독일 디자인의 만남</p>
+                        <span><b>김하얀</b> | 2023<br>나무, 은선</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-3.png" alt="">
+                        </div>
+                        <p>합: 크리에이티브 마스터즈 에디션</p>
+                        <span><b>윤상혁</b> | 2023<br>점토, 색안료</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-4.png" alt="">
+                        </div>
+                        <p>레이어드 블루 트레이</p>
+                        <span><b>염지혜</b> | 2020<br>종이</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-5.png" alt="">
+                        </div>
+                        <p>고도를 기다리며</p>
+                        <span><b>배세진</b> | 2019<br>혼합소지, 안료</span>
+                    </div>
+                    <div class="poster big">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-1.png" alt="">
+                        </div>
+                        <p>유기적 자연에서 발견한 숨겨진 이면</p>
+                        <span><b>신혜정</b> | 2022<br>순은, 정은, 구리</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-2.png" alt="">
+                        </div>
+                        <p>전통 공예와 독일 디자인의 만남</p>
+                        <span><b>김하얀</b> | 2023<br>나무, 은선</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-3.png" alt="">
+                        </div>
+                        <p>합: 크리에이티브 마스터즈 에디션</p>
+                        <span><b>윤상혁</b> | 2023<br>점토, 색안료</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-4.png" alt="">
+                        </div>
+                        <p>레이어드 블루 트레이</p>
+                        <span><b>염지혜</b> | 2020<br>종이</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/3-5.png" alt="">
+                        </div>
+                        <p>고도를 기다리며</p>
+                        <span><b>배세진</b> | 2019<br>혼합소지, 안료</span>
+                    </div>
+                </div>
+            </div>
+            <div class="direction">
+                <button class="arrow left"><img src="img/collection/Vector l.png" alt=""></button>
+                <button class="arrow right"><img src="img/collection/Vector r.png" alt=""></button>
+            </div>
+        </div>
+    </section>
+    <section class="art2">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>입체·공간 예술</h1>
+                    <p>기술과 디지털 기반의 현대 표현 방식</p>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="#">공예</a></li>
+                        <li><a href="#">조각</a></li>
+                        <li><a href="#">설치</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="topBox">
+                <div class="artist" style="visibility: hidden;">
+                    <a href="">
+                        <p class="img"><img src="img/collection/p2.png" alt=""></p>
+                        <div class="textBox">
+                            <p class="tit">소장품 Collector</p>
+                            <p class="text">Don Torres</p>
+                        </div>
+                        <p class="rightImg"><img src="img/collection/right.png" alt=""></p>
+                    </a>
+                </div>
+                <div class="moreBtn">
+                    <a href="collection_list.html">
+                        <p class="tit">더보기</p>
+                        <p class="img"><img src="img/collection/more.png" alt=""></p>
+                    </a>
+                </div>
+            </div>
+            <div class="slider">
+                <div class="slides">
+                    <div class="topPicture">
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/3-1.png" alt="">
+                            </div>
+                            <p>유기적 자연에서 발견한 숨겨진 이면</p>
+                            <span><b>신혜정</b> | 2022<br>순은, 정은, 구리</span>
+                        </div>
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/3-2.png" alt="">
+                            </div>
+                            <p>전통 공예와 독일 디자인의 만남</p>
+                            <span><b>김하얀</b> | 2023<br>나무, 은선</span>
+                        </div>
+                    </div>
+                    <div class="botPicture">
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/3-3.png" alt="">
+                            </div>
+                            <p>합: 크리에이티브 마스터즈 에디션</p>
+                            <span><b>윤상혁</b> | 2023<br>점토, 색안료</span>
+                        </div>
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/3-4.png" alt="">
+                            </div>
+                            <p>레이어드 블루 트레이</p>
+                            <span><b>염지혜</b> | 2020<br>종이</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="direction">
+                <button class="arrow left"><img src="img/collection/Vector l.png" alt=""></button>
+                <button class="arrow right"><img src="img/collection/Vector r.png" alt=""></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="art1">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>디지털 · 기술 매체 예술</h1>
+                    <p>3차원 오브제, 물성 기반의 조형 표현시각 표현</p>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="#">미디어아트</a></li>
+                        <li><a href="#">영상</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="topBox">
+                <div class="artist" style="visibility: hidden;">
+                    <a href="">
+                        <p class="img"><img src="img/collection/p3.png" alt=""></p>
+                        <div class="textBox">
+                            <p class="tit">소장품 Collector</p>
+                            <p class="text">Chad Hodges</p>
+                        </div>
+                        <p class="rightImg"><img src="img/collection/right.png" alt=""></p>
+                    </a>
+                </div>
+                <div class="moreBtn">
+                    <a href="collection_list.html">
+                        <p class="tit">더보기</p>
+                        <p class="img"><img src="img/collection/more.png" alt=""></p>
+                    </a>
+                </div>
+            </div>
+            <div class="slider">
+                <div class="slides">
+                    <div class="poster big">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-1.png" alt="">
+                        </div>
+                        <p>칭기즈 칸의 복원</p>
+                        <span><b>백남준</b> | 1993<br>CRT TV 모니터, 철제 TV 케이스, 네온관, 자전거, 주유기, 플라스틱관, 밧줄, LD</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-2.png" alt="">
+                        </div>
+                        <p>Lake Valley</p>
+                        <span><b>Rachel Rose</b> | 2016<br>컬러, 사운드</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-3.png" alt="">
+                        </div>
+                        <p>M*r>0r</p>
+                        <span><b>Tony Oursler</b> | 2016<br>설치, 컬러, 사운드</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-4.png" alt="">
+                        </div>
+                        <p>Space&Time cube</p>
+                        <span><b>Chris Bonnello 외 다수 참여</b> | 2020<br>VR, AR</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-5.png" alt="">
+                        </div>
+                        <p>Electroboutique</p>
+                        <span><b>Aristarkh Chernyshev</b> | 2007<br>LED, metal</span>
+                    </div>
+                    <div class="poster big">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-1.png"">
+                        </div>
+                        <p>칭기즈 칸의 복원</p>
+                        <span><b>백남준</b> | 1993<br>CRT TV 모니터, 철제 TV 케이스, 네온관, 자전거, 주유기, 플라스틱관, 밧줄, LD</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-2.png" alt="">
+                        </div>
+                        <p>Lake Valley</p>
+                        <span><b>Rachel Rose</b> | 2016<br>컬러, 사운드</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-3.png" alt="">
+                        </div>
+                        <p>M*r>0r</p>
+                        <span><b>Tony Oursler</b> | 2016<br>설치, 컬러, 사운드</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-4.png" alt="">
+                        </div>
+                        <p>Space&Time cube</p>
+                        <span><b>Chris Bonnello 외 다수 참여</b> | 2020<br>VR, AR</span>
+                    </div>
+                    <div class="poster">
+                        <div class="img-wrapper">
+                            <img src="img/collection/4-555.png" alt="">
+                        </div>
+                        <p>Electroboutique</p>
+                        <span><b>Aristarkh Chernyshev</b> | 2007<br>LED, metal</span>
+                    </div>
+                </div>
+            </div>
+            <div class="direction">
+                <button class="arrow left"><img src="img/collection/Vector l.png" alt=""></button>
+                <button class="arrow right"><img src="img/collection/Vector r.png" alt=""></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="art2">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>디지털 · 기술 매체 예술</h1>
+                    <p>3차원 오브제, 물성 기반의 조형 표현시각 표현</p>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li><a href="#">미디어아트</a></li>
+                        <li><a href="#">영상</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="topBox">
+                <div class="artist" style="visibility: hidden;">
+                    <a href="">
+                        <p class="img"><img src="img/collection/p3.png" alt=""></p>
+                        <div class="textBox">
+                            <p class="tit">소장품 Collector</p>
+                            <p class="text">Chad Hodges</p>
+                        </div>
+                        <p class="rightImg"><img src="img/collection/right.png" alt=""></p>
+                    </a>
+                </div>
+                <div class="moreBtn">
+                    <a href="collection_list.html">
+                        <p class="tit">더보기</p>
+                        <p class="img"><img src="img/collection/more.png" alt=""></p>
+                    </a>
+                </div>
+            </div>
+            <div class="slider">
+                <div class="slides">
+                    <div class="topPicture">
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/4-1.png" alt="">
+                            </div>
+                            <p>칭기즈 칸의 복원</p>
+                            <span><b>백남준</b> | 1993<br>CRT TV 모니터, 철제 TV 케이스, 네온관, 자전거, 주유기, 플라스틱관, 밧줄, LD</span>
+                        </div>
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/4-2.png" alt="">
+                            </div>
+                            <p>Lake Valley</p>
+                            <span><b>Rachel Rose</b> | 2016<br>컬러, 사운드</span>
+                        </div>
+                    </div>
+                    <div class="botPicture">
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/4-3.png" alt="">
+                            </div>
+                            <p>M*r>0r</p>
+                            <span><b>Tony Oursler</b> | 2016<br>설치, 컬러, 사운드</span>
+                        </div>
+                        <div class="poster">
+                            <div class="img-wrapper">
+                                <img src="img/collection/4-4.png" alt="">
+                            </div>
+                            <p>Space&Time cube</p>
+                            <span><b>Chris Bonnello 외 다수 참여</b> | 2020<br>VR, AR</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="direction">
+                <button class="arrow left"><img src="img/collection/Vector l.png" alt=""></button>
+                <button class="arrow right"><img src="img/collection/Vector r.png" alt=""></button>
+            </div>
+        </div>
+    </section>
+    </div>
+    <div id="footer2"></div>
+</body>
+<!-- <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const slider = document.querySelector(".top-slider");
+        const slides = document.querySelectorAll(".top-slider li");
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+        let intervalId = null;
+        let isAutoSliding = false;
+    
+        function goToSlide(index) {
+            if (window.innerWidth <= 480) {
+            const movePercent = index * 100;
+            slider.style.transform = `translateX(-${movePercent}%)`;
+            slider.style.width = `${100 * totalSlides}%`; // 슬라이드 전체 길이 보장
+            } else {
+            // PC 모드에서는 원위치 및 초기 너비로 설정
+            slider.style.transform = "translateX(0)";
+            slider.style.width = "100%";
+            }
+        }
+    
+        function startSlider() {
+            if (!isAutoSliding) {
+            intervalId = setInterval(() => {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                goToSlide(currentIndex);
+            }, 4000);
+            isAutoSliding = true;
+            }
+        }
+    
+        function stopSlider() {
+            clearInterval(intervalId);
+            intervalId = null;
+            isAutoSliding = false;
+            currentIndex = 0;
+            goToSlide(currentIndex); // 초기 위치로 복원
+        }
+    
+        function handleResponsiveSlider() {
+            if (window.innerWidth <= 480) {
+            startSlider();
+            } else {
+            stopSlider();
+            }
+        }
+    
+        // 초기 실행
+        handleResponsiveSlider();
+    
+        // 리사이즈 대응
+        window.addEventListener("resize", handleResponsiveSlider);
+    });
+</script> -->
+
+</html>

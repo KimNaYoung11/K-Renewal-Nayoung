@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서울시립미술관 Header</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <link rel="stylesheet" href="css/header-style.css">
+    <script src="js/scrolla.jquery.min.js"></script>
+    <!-- <script src="js/splitting.min.js"></script> -->
+    <script type="module" src="js/script.js"></script>
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <a href="index.html" class="logo"><img src="img/logo1.png" alt=""></a>
+    
+            <button class="menu-toggle" id="menuToggle">
+                <svg width="32" height="32" viewBox="0 0 100 80" fill="#000">
+                    <rect width="100" height="10" rx="5"></rect>
+                    <rect y="30" width="100" height="10" rx="5"></rect>
+                    <rect y="60" width="100" height="10" rx="5"></rect>
+                </svg>
+            </button>
+            
+            <!-- 전체화면 모바일 메뉴 -->
+            <div class="mobile-menu hidden" id="mobileMenu">
+                <div class="menu-header">
+                    <div class="menu-header-inner">
+                        <a href="index.html">
+                            <img src="img/logoW.png" alt="SeMA Logo" class="logo">
+                        </a>
+                        <a href="index.html">
+                            <h1 class="name">SeMA</h1>
+                        </a>
+                        <div class="auth">
+                            <a href="#">JOIN</a>
+                            <a href="#">LOGIN</a>
+                        </div>
+                        <button id="closeMenu">✕</button>
+                    </div>
+                </div>
+            
+                <ul class="menu-list">
+                    
+                    <li class="menu-group">
+                    <div class="menu-item">
+                        <span>EDU&PROGRAM</span>
+                        <span class="sub">전시 및 프로그램</span>
+                        <!-- <span class="arrow">⌄</span> -->
+                        <div class="arrow"><span class="lnr lnr-chevron-down"></span></div>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="about.html">시립 미술관</a></li>
+                        <li><a href="exhibition.html">일정</a></li>
+                        <li><a href="#">리뷰확인</a></li>
+                        <li><a href="#">신청</a></li>
+                    </ul>
+                    </li>
+            
+                <li class="menu-group">
+                    <div class="menu-item">
+                        <span>COLLECTION&ART</span>
+                        <span class="sub">소장품과 미술연구</span>
+                        <!-- <span class="arrow">⌄</span> -->
+                        <div class="arrow"><span class="lnr lnr-chevron-down"></span></div>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="collection.html">SeMA 소장품</a></li>
+                        <li><a href="#">미술아카이브</a></li>
+                        <li><a href="#">모두의 연구실 '코랄'</a></li>
+                        <li><a href="#">SeMA 도서와 자료</a></li>
+                    </ul>
+                </li>
+            
+                <li class="menu-group">
+                    <div class="menu-item">
+                    <span>INFORMATION</span>
+                    <span class="sub">관람안내</span>
+                    <!-- <span class="arrow">⌄</span> -->
+                    <div class="arrow"><span class="lnr lnr-chevron-down"></span></div>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="#">오시는 길</a></li>
+                        <li><a href="#">관람 정보</a></li>
+                        <li><a href="#">전시 해설</a></li>
+                        <li><a href="#">예약 하기</a></li>
+                    </ul>
+                </li>
+            
+                <li class="menu-group">
+                    <div class="menu-item">
+                    <span>NEWS&NOTICE</span>
+                    <span class="sub">뉴스 및 공지사항</span>
+                    <!-- <span class="arrow">⌄</span> -->
+                    <div class="arrow"><span class="lnr lnr-chevron-down"></span></div>
+                    </div>
+                    <ul class="submenu">
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="notice.html">공지사항</a></li>
+                    </ul>
+                </li>
+                </ul>
+            </div>
+        
+            <div class="gnb">
+                <a href="exhibition.html">전시 및 프로그램</a>
+                <a href="collection.html">소장품과 미술연구</a>
+                <a href="about.html">미술관 소개</a>
+                <a href="notice.html">공지사항</a>
+                <a href="faq.html">자주 묻는 질문</a>
+            </div>
+            <div class="right">
+                <div class="search">
+                    <input type="text" placeholder="검색..." id="searchInput">
+                    <button type="submit" id="searchBtn">
+                        <img src="img/search.png" alt="검색">
+                    </button>
+                </div>
+                <a href="#">로그인</a>
+            </div>
+        </div>
+    </header>
+</body>
+</html>

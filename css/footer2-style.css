@@ -1,0 +1,16 @@
+/* footer */
+/* 전체 푸터 영역 */
+.site-footer { background-color: #000; color: #fff; font-family: 'Pretendard', sans-serif; font-size: 14px; padding: 40px 20px; } 
+.footer-inner { width: 85%; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 30px; } 
+.footer-logo h1 { font-size: 24px; letter-spacing: 1px; color: #fff; margin-bottom: 10px; } 
+.footer-logo p { text-transform: uppercase; font-size: 20px; color: #989898; } 
+.footer-nav { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; } 
+.footer-nav li a { color: #fff; text-decoration: none; opacity: 0.8; } 
+.footer-nav li a:hover { text-decoration: underline; opacity: 1; } 
+.footer-nav li span { margin-left: 20px; } 
+.footer-contact p { margin: 4px 0; line-height: 1.4; display: flex; } 
+.footer-contact p img { width: 24px; height: auto; object-fit: cover; margin-right: 20px; margin-bottom: 20px; } 
+.footer-sns { display: flex; gap: 10px; align-self: self-end; margin-right: 20px; } 
+.footer-sns a img { width: 24px; height: 24px; filter: brightness(0) invert(1); transition: opacity 0.2s; } 
+.footer-sns a:hover img { opacity: 0.7; } 
+.site-footer .right { display: flex; } 

@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[서울시립미술관] 전시 및 프로그램</title>
+    <link rel="stylesheet" href="css/exhibition-style.css">
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/exhibition-script.js"></script>
+    <script src="js/layout.js"></script>
+    <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
+
+</head>
+<body>
+    <div id="header"></div>
+
+        <section class="ex">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>전시</h1>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li class="active"><a href="#">현재 전시</a></li>
+                        <li><a href="#">예정 전시</a></li>
+                        <li><a href="#">지난 전시</a></li>
+                        <li>
+                            <a href="#">
+                                <p class="img"><img src="img/exhibition/museum_icon.png" alt=""></p>
+                            </a>
+                            <div id="museumList" class="museum_list">
+                                <div class="museum-list-header">
+                                    <b>서울시립미술관</b>
+                                </div>
+                                <div class="museum-item all-museum-item">
+                                    <input type="checkbox" id="museum-all-exhibition-2" />
+                                    <label for="museum-all-exhibition-1">전체</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-main-1" name="museum" value="서소문본관" />
+                                    <label for="sema-main-1">서소문본관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-buk-1" name="museum" value="북서울미술관" />
+                                    <label for="sema-buk-1">북서울미술관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-nam-1" name="museum" value="남서울미술관" />
+                                    <label for="sema-nam-1">남서울미술관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-photo-1" name="museum" value="사진미술관" />
+                                    <label for="sema-photo-1">사진미술관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-archive-1" name="museum" value="미술아카이브" />
+                                    <label for="sema-archive-1">미술아카이브</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-nanji-1" name="museum" value="난지스튜디오" />
+                                    <label for="sema-nanji-1">난지스튜디오</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-paik-1" name="museum" value="백남준기념관" />
+                                    <label for="sema-paik-">백남준기념관</label>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="conBox">
+                <div class="left">
+                    <div class="container">
+                        <div class="mainSlider">
+                            <div class="mainSlide">
+                                <h2>대표 전시</h2>
+                                <p class="bTit">《교차하는 선, 공간의 흐름》</p>
+                                <p class="bTxt">가늘게 늘어진 실들이 교차하며 공간을 분할하고 관람자에게 긴장과 흐름을 제안합니다.</p>
+                                <p class="img"><img src="img/exhibition/main-art1.png" alt=""></p>
+                                <div class="slide">
+                                    <p class="sTit">교차와 배열</p>
+                                    <p class="sTxt">실의 흐름이 공간의 경계를 형성하고 관람자의 움직임을 따라 새로운 리듬을 만들어냅니다.</p>
+                                </div>
+                            </div>
+                            <div class="mainSlide">
+                                <h2>연계 교육 프로그램</h2>
+                                <p class="bTit">《색의 면, 대비의 구조》</p>
+                                <p class="bTxt">크고 작은 색면의 대비를 통해 화면을 분할하고 긴장감 있는 시각적 질서를 형성합니다.</p>
+                                <p class="img"><img src="img/exhibition/main-art2.png" alt=""></p>
+                                <div class="slide">
+                                    <p class="sTit">분할과 균형</p>
+                                    <p class="sTxt">색의 대비가 화면을 구성하며 관람자의 시선을 유도합니다.</p>
+                                </div>
+                            </div>
+                            <div class="mainSlide">
+                                <h2>연계 교육 프로그램</h2>
+                                <p class="bTit">《빛의 설계, 공간의 확장》</p>
+                                <p class="bTxt">투명한 구조물이 빛을 반사하며 경계를 해체하고 물리적 공간을 새롭게 경험하게 합니다.</p>
+                                <p class="img"><img src="img/exhibition/main-art3.png" alt=""></p>
+                                <div class="slide">
+                                    <p class="sTit">반사와 공간</p>
+                                    <p class="sTxt">빛의 흐름이 공간을 재구성하며 경계의 의미를 확장합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="right right-tab right1 active">
+                    <div class="slider-wrapper">
+                        <ul class="rBox">
+                            <li class="poster" data-state="current" data-museum="서소문본관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-current-01.png" alt="">
+                                </div>
+                                <p class="cate">전시 진행</p>
+                                <p class="title">함께하는 순간</p>
+                                <p class="loca">서울시립 서소문본관</p>
+                                <p class="date">2024/07/01 ~ 2024/08/15</p>
+                                <p class="situ">진행중</p>
+                                <p class="for">감성전시</p>
+                            </li>
+                            <li class="poster" data-state="current" data-museum="북서울미술관">
+                                <div class="img-wrapper">
+                                    <a href="exhibition_list.html"><img src="img/exhibition/eye.png" alt=""></a>
+                                </div>
+                                <p class="cate">전시 진행</p>
+                                <p class="title">흩어진 시선으로 다시보다</p>
+                                <p class="loca">서울시립 북서울미술관</p>
+                                <p class="date">2024/07/01 ~ 2024/08/15</p>
+                                <p class="situ">진행중</p>
+                                <p class="for">도시 테마</p>
+                            </li>
+                            <li class="poster" data-state="current" data-museum="남서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-current-03.png" alt="">
+                                </div>
+                                <p class="cate">전시 진행</p>
+                                <p class="title">간판과 거리</p>
+                                <p class="loca">서울시립 남서울미술관</p>
+                                <p class="date">2024/07/01 ~ 2024/08/15</p>
+                                <p class="situ">진행중</p>
+                                <p class="for">한국적풍경</p>
+                            </li>
+                            <li class="poster" data-state="current" data-museum="사진미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-current-04.png" alt="">
+                                </div>
+                                <p class="cate">전시 진행</p>
+                                <p class="title">CHA INCHUL : SOLO Exh</p>
+                                <p class="loca">서울시립 사진미술관</p>
+                                <p class="date">2024/07/01 ~ 2024/08/15</p>
+                                <p class="situ">진행중</p>
+                                <p class="for">전시</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right right-tab right2">
+                    <div class="slider-wrapper">
+                        <ul class="rBox">
+                            <!-- 1. art-upcoming-01.png : 도시 거리 횡단보도 풍경 -->
+                            <li class="poster" data-state="upcoming" data-museum="북서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-upcoming-01.png" alt="">
+                                </div>
+                                <p class="cate">예정 전시</p>
+                                <p class="title">도시의 횡단, 일상의 흐름</p>
+                                <p class="loca">서울시립 북서울미술관</p>
+                                <p class="date">2024/09/01 ~ 2024/10/15</p>
+                                <p class="situ">개막 예정</p>
+                                <p class="for">현대도시</p>
+                            </li>
+                            <!-- 2. art-upcoming-02.png : 전시장 내부 벽 사진(흑백 다큐사진 전시) -->
+                            <li class="poster" data-state="upcoming" data-museum="서소문본관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-upcoming-02.png" alt="">
+                                </div>
+                                <p class="cate">예정 전시</p>
+                                <p class="title">시간의 증거, 기록의 풍경</p>
+                                <p class="loca">서울시립 서소문본관</p>
+                                <p class="date">2024/09/05 ~ 2024/10/20</p>
+                                <p class="situ">개막 예정</p>
+                                <p class="for">사진기록</p>
+                            </li>
+                            <!-- 3. art-upcoming-03.png : 빛 설치 작품 (메인 슬라이드와 동일 내용) -->
+                            <li class="poster" data-state="upcoming" data-museum="사진미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-upcoming-03.png" alt="">
+                                </div>
+                                <p class="cate">예정 전시</p>
+                                <p class="title">《빛의 설계, 공간의 확장》</p>
+                                <p class="loca">서울시립 사진미술관</p>
+                                <p class="date">2024/09/01 ~ 2024/10/15</p>
+                                <p class="situ">개막 예정</p>
+                                <p class="for">빛설치</p>
+                            </li>
+                            <!-- 4. art-upcoming-04.png : 흰 전시장 나선형 조각 설치 -->
+                            <li class="poster" data-state="upcoming" data-museum="남서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-upcoming-04.png" alt="">
+                                </div>
+                                <p class="cate">예정 전시</p>
+                                <p class="title">나선의 선율, 공간의 조각</p>
+                                <p class="loca">서울시립 남서울미술관</p>
+                                <p class="date">2024/09/15 ~ 2024/10/30</p>
+                                <p class="situ">개막 예정</p>
+                                <p class="for">설치조각</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right right-tab right3">
+                    <div class="slider-wrapper">
+                        <ul class="rBox">
+                            <!-- 1. art-past-01.png : 실 설치 작품 (메인 슬라이드와 동일 제목) -->
+                            <li class="poster" data-state="past" data-museum="서소문본관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-past-01.png" alt="">
+                                </div>
+                                <p class="cate">지난 전시</p>
+                                <p class="title">《교차하는 선, 공간의 흐름》</p>
+                                <p class="loca">서울시립 서소문본관</p>
+                                <p class="date">2024/04/05 ~ 2024/05/20</p>
+                                <p class="situ">전시 종료</p>
+                                <p class="for">설치미술</p>
+                            </li>
+                            <li class="poster" data-state="past" data-museum="북서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-past-02.png" alt="">
+                                </div>
+                                <p class="cate">지난 전시</p>
+                                <p class="title">《메시지의 벽, 인쇄의 배열》</p>
+                                <p class="loca">서울시립 북서울미술관</p>
+                                <p class="date">2024/03/10 ~ 2024/04/20</p>
+                                <p class="situ">전시 종료</p>
+                                <p class="for">포스터아트</p>
+                            </li>
+                            <li class="poster" data-state="past" data-museum="남서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-past-03.png" alt="">
+                                </div>
+                                <p class="cate">지난 전시</p>
+                                <p class="title">《상상 동물, 형태의 이야기》</p>
+                                <p class="loca">서울시립 남서울미술관</p>
+                                <p class="date">2024/03/10 ~ 2024/04/20</p>
+                                <p class="situ">전시 종료</p>
+                                <p class="for">조형작품</p>
+                            </li>
+                            <!-- 4. art-past-04.png : 유리 재료 작품 -->
+                            <li class="poster" data-state="past" data-museum="사진미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-past-04.png" alt="">
+                                </div>
+                                <p class="cate">지난 전시</p>
+                                <p class="title">《유리의 몸짓, 투명한 생명》</p>
+                                <p class="loca">서울시립 사진미술관</p>
+                                <p class="date">2024/03/10 ~ 2024/04/20</p>
+                                <p class="situ">전시 종료</p>
+                                <p class="for">유리조형</p>
+                            </li>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="button">
+                <div class="direction">
+                    <button class="arrow left"><img src="img/exhibition/Vector l.png" alt=""></button>
+                    <button class="arrow right"><img src="img/exhibition/Vector r.png" alt=""></button>
+                </div>
+                <div class="more">
+                    <p>+ 더보기</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ex">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>교육 프로그램</h1>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li class="active"><a href="#">현재 프로그램</a></li>
+                        <li><a href="#">예정 프로그램</a></li>
+                        <li><a href="#">지난 프로그램</a></li>
+                        <li>
+                            <a href="#">
+                                <p class="img"><img src="img/exhibition/museum_icon.png" alt=""></p>
+                            </a>
+                            <div id="museumList" class="museum_list">
+                                <div class="museum-list-header">
+                                    <b>서울시립미술관</b>
+                                </div>
+                                <div class="museum-item all-museum-item">
+                                    <input type="checkbox" id="museum-all-exhibition-2" />
+                                    <label for="museum-all-exhibition-2">전체</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-main-2" name="museum" value="서소문본관" />
+                                    <label for="sema-main-2">서소문본관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-buk-2" name="museum" value="북서울미술관" />
+                                    <label for="sema-buk-2">북서울미술관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-nam-2" name="museum" value="남서울미술관" />
+                                    <label for="sema-nam-2">남서울미술관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-photo-2" name="museum" value="사진미술관" />
+                                    <label for="sema-photo-2">사진미술관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-archive-2" name="museum" value="미술아카이브" />
+                                    <label for="sema-archive-2">미술아카이브</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-nanji-2" name="museum" value="난지스튜디오" />
+                                    <label for="sema-nanji-2">난지스튜디오</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-paik-2" name="museum" value="백남준기념관" />
+                                    <label for="sema-paik-2">백남준기념관</label>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="conBox">
+                <div class="left">
+                    <div class="container">
+                        <div class="mainSlider">
+                            <div class="mainSlide">
+                                <h2>대표 교육 프로그램</h2>
+                                <p class="bTit">《상상적 풍경, 조형의 구성》</p>
+                                <p class="bTxt">다채로운 색과 형태가 조형적 풍경을 만들며 관람자에게 상상과 놀이의 감각을 제안합니다.</p>
+                                <p class="img"><img src="img/exhibition/main-edu2.png" alt=""></p>
+                                <div class="slide">
+                                    <p class="sTit">색과 형태의 놀이</p>
+                                    <p class="sTxt">입체적인 구성으로 상상력을 자극하고 공간적 감각을 확장합니다.</p>
+                                </div>
+                            </div>
+                            <div class="mainSlide">
+                                <h2>연계 교육 프로그램</h2>
+                                <p class="bTit">《종이의 숲, 탐험의 이야기》</p>
+                                <p class="bTxt">입체적으로 펼쳐진 종이의 숲과 동물 형태가 탐험과 관찰의 상상력을 이끌어냅니다.</p>
+                                <p class="img"><img src="img/exhibition/main-edu3.png" alt=""></p>
+                                <div class="slide">
+                                    <p class="sTit">입체적 탐험</p>
+                                    <p class="sTxt">종이 구조로 자연의 이야기를 만들며 관찰력을 확장합니다.</p>
+                                </div>
+                            </div>
+                            <div class="mainSlide">
+                                <h2>연계 교육 프로그램</h2>
+                                <p class="bTit">《색의 실험, 재료의 감각》</p>
+                                <p class="bTxt">다양한 색과 종이의 질감을 활용해 색채의 대비와 구성을 탐색합니다.</p>
+                                <p class="img"><img src="img/exhibition/main-edu1.png" alt=""></p>
+                                <div class="slide">
+                                    <p class="sTit">색채의 대비</p>
+                                    <p class="sTxt">재료의 질감을 살리며 색의 관계를 탐구하도록 제안합니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="right right-tab right1 active">
+                    <div class="slider-wrapper">
+                        <ul class="rBox">
+                            <li class="poster" data-state="current" data-museum="서소문본관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/edu-current-01.png" alt="">
+                                </div>
+                                <p class="cate">진행 교육</p>
+                                <p class="title">창의 블록 놀이터</p>
+                                <p class="loca">서울시립 서소문본관</p>
+                                <p class="date">2024/07/05 ~ 2024/08/15</p>
+                                <p class="situ">모집중</p>
+                                <p class="for">참여체험</p>
+                            </li>
+                            <li class="poster" data-state="current" data-museum="북서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/edu-current-02.png" alt="">
+                                </div>
+                                <p class="cate">진행 교육</p>
+                                <p class="title">작품 따라 그리기</p>
+                                <p class="loca">서울시립 북서울미술관</p>
+                                <p class="date">2024/07/05 ~ 2024/08/15</p>
+                                <p class="situ">모집중</p>
+                                <p class="for">어린이미술</p>
+                            </li>
+                            <li class="poster" data-state="current" data-museum="남서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/edu-current-03.png" alt="">
+                                </div>
+                                <p class="cate">진행 교육</p>
+                                <p class="title">디자인 씽킹 워크숍</p>
+                                <p class="loca">서울시립 남서울미술관</p>
+                                <p class="date">2024/07/05 ~ 2024/08/15</p>
+                                <p class="situ">모집중</p>
+                                <p class="for">창의교육</p>
+                            </li>
+                            <li class="poster" data-state="current" data-museum="사진미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/edu-current-04.png" alt="">
+                                </div>
+                                <p class="cate">진행 교육</p>
+                                <p class="title">사진 읽기 워크숍</p>
+                                <p class="loca">서울시립 사진미술관</p>
+                                <p class="date">2024/07/05 ~ 2024/08/15</p>
+                                <p class="situ">모집중</p>
+                                <p class="for">시각문화</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right right-tab right2">
+                    <div class="slider-wrapper">
+                        <ul class="rBox">
+                            <!-- 1. art-upcoming-01.png : 도시 거리 횡단보도 풍경 -->
+                            <li class="poster" data-state="upcoming" data-museum="북서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-upcoming-01.png" alt="">
+                                </div>
+                                <p class="cate">예정 전시</p>
+                                <p class="title">도시의 횡단, 일상의 흐름</p>
+                                <p class="loca">서울시립 북서울미술관</p>
+                                <p class="date">2024/09/01 ~ 2024/10/15</p>
+                                <p class="situ">개막 예정</p>
+                                <p class="for">현대도시</p>
+                            </li>
+                            <!-- 2. art-upcoming-02.png : 전시장 내부 벽 사진(흑백 다큐사진 전시) -->
+                            <li class="poster" data-state="upcoming" data-museum="서소문본관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-upcoming-02.png" alt="">
+                                </div>
+                                <p class="cate">예정 전시</p>
+                                <p class="title">시간의 증거, 기록의 풍경</p>
+                                <p class="loca">서울시립 서소문본관</p>
+                                <p class="date">2024/09/05 ~ 2024/10/20</p>
+                                <p class="situ">개막 예정</p>
+                                <p class="for">사진기록</p>
+                            </li>
+                            <!-- 3. art-upcoming-03.png : 어두운 공간 샹들리에 설치 작품 -->
+                            <li class="poster" data-state="upcoming" data-museum="사진미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-upcoming-03.png" alt="">
+                                </div>
+                                <p class="cate">예정 전시</p>
+                                <p class="title">빛의 구조, 공간의 무드</p>
+                                <p class="loca">서울시립 사진미술관</p>
+                                <p class="date">2024/09/10 ~ 2024/10/25</p>
+                                <p class="situ">개막 예정</p>
+                                <p class="for">빛설치</p>
+                            </li>
+                            <!-- 4. art-upcoming-04.png : 흰 전시장 나선형 조각 설치 -->
+                            <li class="poster" data-state="upcoming" data-museum="남서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/art-upcoming-04.png" alt="">
+                                </div>
+                                <p class="cate">예정 전시</p>
+                                <p class="title">나선의 선율, 공간의 조각</p>
+                                <p class="loca">서울시립 남서울미술관</p>
+                                <p class="date">2024/09/15 ~ 2024/10/30</p>
+                                <p class="situ">개막 예정</p>
+                                <p class="for">설치조각</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right right-tab right3">
+                    <div class="slider-wrapper">
+                        <ul class="rBox">
+                           <!-- 1. edu-past-01.png : 상상 풍경 미니어처 제작 -->
+                            <li class="poster" data-state="past" data-museum="서소문본관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/edu-past-01.png" alt="">
+                                </div>
+                                <p class="cate">지난 교육</p>
+                                <p class="title">《색채와 이야기, 나만의 미니어처》</p>
+                                <p class="loca">서울시립 서소문본관</p>
+                                <p class="date">2024/02/01 ~ 2024/03/10</p>
+                                <p class="situ">교육 종료</p>
+                                <p class="for">창의공예</p>
+                            </li>
+                            <!-- 2. edu-past-02.png : 미니멀한 형태와 균형 실험 -->
+                            <li class="poster" data-state="past" data-museum="북서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/edu-past-02.png" alt="">
+                                </div>
+                                <p class="cate">지난 교육</p>
+                                <p class="title">《형태와 균형의 미니멀 탐구》</p>
+                                <p class="loca">서울시립 북서울미술관</p>
+                                <p class="date">2024/02/01 ~ 2024/03/10</p>
+                                <p class="situ">교육 종료</p>
+                                <p class="for">미니멀조형</p>
+                            </li>
+                            <!-- 3. edu-past-03.png : 작가의 이야기 탐구 -->
+                            <li class="poster" data-state="past" data-museum="남서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/edu-past-03.png" alt="">
+                                </div>
+                                <p class="cate">지난 교육</p>
+                                <p class="title">《드로잉으로 읽는 작가의 시선》</p>
+                                <p class="loca">서울시립 남서울미술관</p>
+                                <p class="date">2024/02/01 ~ 2024/03/10</p>
+                                <p class="situ">교육 종료</p>
+                                <p class="for">작가탐구</p>
+                            </li>
+                            <!-- 4. edu-past-04.png : 관찰과 기록의 사진수업 -->
+                            <li class="poster" data-state="past" data-museum="사진미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/edu-past-04.png" alt="">
+                                </div>
+                                <p class="cate">지난 교육</p>
+                                <p class="title">《나의 시선으로 사진수업》</p>
+                                <p class="loca">서울시립 사진미술관</p>
+                                <p class="date">2024/02/01 ~ 2024/03/10</p>
+                                <p class="situ">교육 종료</p>
+                                <p class="for">사진교육</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="button">
+                <div class="direction">
+                    <button class="arrow left"><img src="img/exhibition/Vector l.png" alt=""></button>
+                    <button class="arrow right"><img src="img/exhibition/Vector r.png" alt=""></button>
+                </div>
+                <div class="more">
+                    <p>+ 더보기</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="ex">
+        <div class="inner">
+            <div class="top">
+                <div class="left">
+                    <h1>문화행사</h1>
+                </div>
+                <div class="right">
+                    <ul>
+                        <li class="active"><a href="#">현재 행사</a></li>
+                        <li><a href="#">예정 행사</a></li>
+                        <li><a href="#">지난 행사</a></li>
+                        <li>
+                            <a href="#">
+                                <p class="img"><img src="img/exhibition/museum_icon.png" alt=""></p>
+                            </a>
+                            <div id="museumList" class="museum_list">
+                                <div class="museum-list-header">
+                                    <b>서울시립미술관</b>
+                                </div>
+                                <div class="museum-item all-museum-item">
+                                    <input type="checkbox" id="museum-all-exhibition-3" />
+                                    <label for="museum-all-exhibition-3">전체</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-main-3" name="museum" value="서소문본관" />
+                                    <label for="sema-main-3">서소문본관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-buk-3" name="museum" value="북서울미술관" />
+                                    <label for="sema-buk-3">북서울미술관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-nam-3" name="museum" value="남서울미술관" />
+                                    <label for="sema-nam-3">남서울미술관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-photo-3" name="museum" value="사진미술관" />
+                                    <label for="sema-photo-3">사진미술관</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-archive-3" name="museum" value="미술아카이브" />
+                                    <label for="sema-archive-3">미술아카이브</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-nanji-3" name="museum" value="난지스튜디오" />
+                                    <label for="sema-nanji-3">난지스튜디오</label>
+                                </div>
+                                <div class="museum-item">
+                                    <input type="checkbox" id="sema-paik-3" name="museum" value="백남준기념관" />
+                                    <label for="sema-paik-3">백남준기념관</label>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="conBox">
+                <div class="left">
+                    <div class="container">
+                        <div class="mainSlider">
+                            <div class="mainSlide">
+                                <h2>대표 문화행사</h2>
+                                <p class="bTit">《기호 이야기, 해석의 구조》</p>
+                                <p class="bTxt">문자와 기호가 새겨진 오브제를 통해 상징과 해석의 가능성을 탐구하고 새로운 이야기를 구성합니다.</p>
+                                <p class="img"><img src="img/exhibition/main-event1.png" alt=""></p>
+                                <div class="slide">
+                                    <p class="sTit">상징과 해석</p>
+                                    <p class="sTxt">기호의 언어로 관람자와 소통하며 다양한 해석을 유도합니다.</p>
+                                </div>
+                            </div>
+                            <div class="mainSlide">
+                                <h2>연계 교육 프로그램</h2>
+                                <p class="bTit">《전통의 공간, 재료의 감각》</p>
+                                <p class="bTxt">한국적 건축과 도자기 오브제를 활용해 공간의 깊이와 전통적 미감을 현대적으로 재해석합니다.</p>
+                                <p class="img"><img src="img/exhibition/main-event2.png" alt=""></p>
+                                <div class="slide">
+                                    <p class="sTit">재료와 공간</p>
+                                    <p class="sTxt">전통적 재료와 형태를 현대적 시선으로 재구성합니다.</p>
+                                </div>
+                            </div>
+                            <div class="mainSlide">
+                                <h2>연계 교육 프로그램</h2>
+                                <p class="bTit">《빛의 연출, 기록의 장면》</p>
+                                <p class="bTxt">사진 스튜디오의 조명을 활용해 빛과 그림자를 연출하며 기록과 관람자의 경험을 새롭게 만듭니다.</p>
+                                <p class="img"><img src="img/exhibition/main-event3.png" alt=""></p>
+                                <div class="slide">
+                                    <p class="sTit">연출과 기록</p>
+                                    <p class="sTxt">빛을 설계하고 장면을 구성하며 참여적 경험을 이끌어냅니다.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dots">
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="right right-tab right1 active">
+                    <div class="slider-wrapper">
+                        <ul class="rBox">
+                            <!-- 1. event-current-01.png : 창작 워크숍 현장 -->
+                            <li class="poster" data-state="current" data-museum="서소문본관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-current-01.png" alt="">
+                                </div>
+                                <p class="cate">진행 행사</p>
+                                <p class="title">《함께 만드는 이야기, 창작 워크숍》</p>
+                                <p class="loca">서울시립 서소문본관</p>
+                                <p class="date">2024/07/01 ~ 2024/08/15</p>
+                                <p class="situ">진행중</p>
+                                <p class="for">참여형</p>
+                            </li>
+                           <!-- 2. event-current-02.png : 청바지 조각을 활용한 벽면 설치 -->
+                            <li class="poster" data-state="current" data-museum="북서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-current-02.png" alt="">
+                                </div>
+                                <p class="cate">진행 행사</p>
+                                <p class="title">《데님 조각, 기억의 패치워크》</p>
+                                <p class="loca">서울시립 북서울미술관</p>
+                                <p class="date">2024/07/01 ~ 2024/08/15</p>
+                                <p class="situ">진행중</p>
+                                <p class="for">설치미술</p>
+                            </li>
+                            <!-- 3. event-current-03.png : 한국 전통 부채춤 공연 -->
+                            <li class="poster" data-state="current" data-museum="남서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-current-03.png" alt="">
+                                </div>
+                                <p class="cate">진행 행사</p>
+                                <p class="title">《춤의 결, 전통 부채의 선율》</p>
+                                <p class="loca">서울시립 남서울미술관</p>
+                                <p class="date">2024/07/01 ~ 2024/08/15</p>
+                                <p class="situ">진행중</p>
+                                <p class="for">전통공연</p>
+                            </li>
+                            <!-- 4. event-current-04.png : 하늘색 벽면과 추상 회화 설치 -->
+                            <li class="poster" data-state="current" data-museum="사진미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-current-04.png" alt="">
+                                </div>
+                                <p class="cate">진행 행사</p>
+                                <p class="title">《빛과 색, 공간의 조율》</p>
+                                <p class="loca">서울시립 사진미술관</p>
+                                <p class="date">2024/07/01 ~ 2024/08/15</p>
+                                <p class="situ">진행중</p>
+                                <p class="for">공간설치</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right right-tab right2">
+                    <div class="slider-wrapper">
+                        <ul class="rBox">
+                            <!-- 1. event-upcoming-01.png : 감정 표현 벽화와 관람객 소통 -->
+                            <li class="poster" data-state="upcoming" data-museum="어울림미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-upcoming-01.png" alt="">
+                                </div>
+                                <p class="cate">예정 행사</p>
+                                <p class="title">《감정의 얼굴, 벽화 체험》</p>
+                                <p class="loca">서울시립 어울림미술관</p>
+                                <p class="date">2024/09/01 ~ 2024/09/30</p>
+                                <p class="situ">접수 중</p>
+                                <p class="for">커뮤니티아트</p>
+                            </li>
+                           <!-- 2. event-upcoming-02.png : 전통 서예와 현대 감각의 만남 -->
+                            <li class="poster" data-state="upcoming" data-museum="어울림미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-upcoming-02.png" alt="">
+                                </div>
+                                <p class="cate">예정 행사</p>
+                                <p class="title">《먹의 결, 서예 워크숍》</p>
+                                <p class="loca">서울시립 어울림미술관</p>
+                                <p class="date">2024/09/01 ~ 2024/09/30</p>
+                                <p class="situ">접수 중</p>
+                                <p class="for">전통예술</p>
+                            </li>
+                            <!-- 3. event-upcoming-03.png : 아이들의 상상과 창의가 담긴 작품들 -->
+                            <li class="poster" data-state="upcoming" data-museum="어울림미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-upcoming-03.png" alt="">
+                                </div>
+                                <p class="cate">예정 행사</p>
+                                <p class="title">《상상화방, 나만의 이야기》</p>
+                                <p class="loca">서울시립 어울림미술관</p>
+                                <p class="date">2024/09/01 ~ 2024/09/30</p>
+                                <p class="situ">접수 중</p>
+                                <p class="for">어린이미술</p>
+                            </li>
+                            <!-- 4. event-upcoming-04.png : 손글씨와 기록, 아날로그 감성 -->
+                            <li class="poster" data-state="upcoming" data-museum="어울림미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-upcoming-04.png" alt="">
+                                </div>
+                                <p class="cate">예정 행사</p>
+                                <p class="title">《기록의 온도, 편지쓰기》</p>
+                                <p class="loca">서울시립 어울림미술관</p>
+                                <p class="date">2024/09/01 ~ 2024/09/30</p>
+                                <p class="situ">접수 중</p>
+                                <p class="for">글쓰기체험</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right right-tab right3">
+                    <div class="slider-wrapper">
+                        <ul class="rBox">
+                            <li class="poster" data-state="past" data-museum="서울시립미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-past-01.png" alt="">
+                                </div>
+                                <p class="cate">지난 행사</p>
+                                <p class="title">《균형의 선율, 움직이는 조형》</p>
+                                <p class="loca">서울시립미술관</p>
+                                <p class="date">2024/01/10 ~ 2024/02/20</p>
+                                <p class="situ">행사 종료</p>
+                                <p class="for">모빌조형</p>
+                            </li>
+                            <li class="poster" data-state="past" data-museum="북서울미술관">
+                            <div class="img-wrapper">
+                                    <img src="img/exhibition/event-past-02.png" alt="">
+                                </div>
+                                <p class="cate">지난 행사</p>
+                                <p class="title">《기호와 구조, 숫자의 조형》</p>
+                                <p class="loca">서울시립 북서울미술관</p>
+                                <p class="date">2024/01/10 ~ 2024/02/20</p>
+                                <p class="situ">행사 종료</p>
+                                <p class="for">개념조각</p>
+                            </li>
+                            <li class="poster" data-state="past" data-museum="남서울미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-past-03.png" alt="">
+                                </div>
+                                <p class="cate">지난 행사</p>
+                                <p class="title">《색의 흐름, 물성의 회화》</p>
+                                <p class="loca">서울시립 남서울미술관</p>
+                                <p class="date">2024/01/10 ~ 2024/02/20</p>
+                                <p class="situ">행사 종료</p>
+                                <p class="for">페인팅</p>
+                            </li>
+                           <li class="poster" data-state="past" data-museum="사진미술관">
+                                <div class="img-wrapper">
+                                    <img src="img/exhibition/event-past-04.png" alt="">
+                                </div>
+                                <p class="cate">지난 행사</p>
+                                <p class="title">《사막의 경계, 상상의 포털》</p>
+                                <p class="loca">서울시립 사진미술관</p>
+                                <p class="date">2024/01/10 ~ 2024/02/20</p>
+                                <p class="situ">행사 종료</p>
+                                <p class="for">디지털아트</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="button">
+                <div class="direction">
+                    <button class="arrow left"><img src="img/exhibition/Vector l.png" alt=""></button>
+                    <button class="arrow right"><img src="img/exhibition/Vector r.png" alt=""></button>
+                </div>
+                <div class="more">
+                    <p>+ 더보기</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer2"></div>
+    
+</body>
+</html>
